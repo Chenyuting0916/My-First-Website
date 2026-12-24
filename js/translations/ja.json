@@ -372,11 +372,7 @@
         "aboutBody": "バックエンドエンジニアです。日本で学び、システムを安定させることと、使いやすい道具をつくることが好きです。",
         "aboutMore": "もう少し知る",
         "contactTitle": "連絡先",
-        "contactLead": "仕事や作品の話は、GitHub、LinkedIn、メールで十分です。",
-        "panelLabel": "いま取り組んでいること",
-        "panel1": ".NET のバックエンドとマイクロサービス",
-        "panel2": "システムの信頼性",
-        "panel3": "公開作品と開発ツール"
+        "contactLead": "仕事や作品の話は、GitHub、LinkedIn、メールで十分です。"
     },
     "work": {
         "pageTitle": "作品 — Tim Chen",

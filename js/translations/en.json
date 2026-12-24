@@ -372,11 +372,7 @@
         "aboutBody": "A backend engineer. I studied in Japan, and I like making systems reliable and tools that are easy to use.",
         "aboutMore": "More about me",
         "contactTitle": "Contact",
-        "contactLead": "For work or projects, GitHub, LinkedIn, or email is enough.",
-        "panelLabel": "What I work on",
-        "panel1": ".NET backends and microservices",
-        "panel2": "System reliability",
-        "panel3": "Public projects and developer tools"
+        "contactLead": "For work or projects, GitHub, LinkedIn, or email is enough."
     },
     "work": {
         "pageTitle": "Projects — Tim Chen",

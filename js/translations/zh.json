@@ -372,11 +372,7 @@
         "aboutBody": "後端工程師。曾在日本讀書，喜歡把系統做得可靠，也喜歡做順手的工具。",
         "aboutMore": "多認識一點",
         "contactTitle": "聯絡",
-        "contactLead": "想聊工作或作品，用 GitHub、LinkedIn，或寫信就好。",
-        "panelLabel": "現在在做的事",
-        "panel1": ".NET 後端與微服務",
-        "panel2": "系統可靠性",
-        "panel3": "公開作品與開發工具"
+        "contactLead": "想聊工作或作品，用 GitHub、LinkedIn，或寫信就好。"
     },
     "work": {
         "pageTitle": "作品 — Tim Chen",

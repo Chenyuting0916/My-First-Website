@@ -40,11 +40,8 @@ body.site-page .navbar-custom .nav li a {
 }
 
 .site-hero-home {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.7fr);
-    gap: 28px;
-    align-items: end;
-    padding: 36px 0 12px;
+    max-width: 46rem;
+    padding: 40px 0 8px;
 }
 
 .site-hero h1 {
@@ -66,33 +63,8 @@ body.site-page .navbar-custom .nav li a {
     line-height: 1.7;
 }
 
-.site-hero-panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 22px 22px 18px;
-    box-shadow: var(--shadow);
-}
-
-.site-hero-panel ul {
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.site-hero-panel li {
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    font-weight: 650;
-}
-
-.site-hero-panel li:first-child {
-    border-top: 0;
-}
-
 .site-block {
-    margin-top: 56px;
+    margin-top: 48px;
 }
 
 .site-block > h2,
@@ -103,7 +75,6 @@ body.site-page .site-hero + .site-block > h2 {
 }
 
 .site-card,
-.site-hero-panel,
 #contact {
     border-radius: 24px;
 }
@@ -219,10 +190,6 @@ body.tools-page .tk-panel {
         background: var(--paper);
         padding-bottom: 10px;
         box-shadow: 0 10px 16px rgba(244, 240, 232, 0.92);
-    }
-
-    .site-hero-home {
-        grid-template-columns: 1fr;
     }
 
     .site-hero h1 {
