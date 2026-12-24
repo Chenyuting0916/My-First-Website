@@ -30,7 +30,7 @@ This repository is a static site. It introduces a C#/.NET backend engineer and h
 | UUID | Random UUID v4 via `crypto.randomUUID`. |
 | Regex | Find matches. The scan is always global; `i` and `m` can be toggled. |
 | Radix | Convert an integer among base 2, 8, 10, and 16 with `BigInt`. |
-| Text diff | Line diff of two texts or files, like `git diff`. Unified and side-by-side views, line numbers, swap, ignore whitespace, and copy unified diff. Newlines are normalized, a trailing newline is ignored, and inputs over 2000 lines are refused. |
+| Text diff | Side-by-side comparison of two texts or config files, with intra-line highlighting, previous/next difference navigation, a jump map, unified view, ignore whitespace/case/blank lines, swap, and copy unified diff. Inputs over 2000 lines are refused. |
 | Letter case | Uppercase, lowercase, title case, and sentence case for English text. Punctuation stays in place. An apostrophe does not start a new word. |
 | Case | Convert an identifier among camelCase, PascalCase, snake_case, kebab-case, and CONSTANT_CASE. Acronyms stay one word. |
 

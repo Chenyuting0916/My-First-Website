@@ -19,7 +19,9 @@
         urlMode: 'encode',
         radixBase: 10,
         regexFlags: { i: false, m: false },
-        diffView: 'unified',
+        diffView: 'split',
+        diffIndex: 0,
+        diffBlocks: [],
         diffLeftName: 'original',
         diffRightName: 'modified',
         diffLeftFile: null,
@@ -102,8 +104,14 @@
         'tools.diff.unified': '單欄合併',
         'tools.diff.split': '左右並排',
         'tools.diff.ignoreWs': '忽略空白',
+        'tools.diff.ignoreCase': '忽略大小寫',
+        'tools.diff.ignoreBlank': '忽略空白行',
+        'tools.diff.prev': '上一個差異',
+        'tools.diff.next': '下一個差異',
         'tools.diff.swap': '對調',
         'tools.diff.copy': '複製 unified diff',
+        'tools.diff.index': '{current} / {total}',
+        'tools.diff.none': '0 / 0',
         'tools.url.protocol': '協定',
         'tools.url.host': '主機',
         'tools.url.path': '路徑',
@@ -937,7 +945,11 @@
     }
 
     function diffOptions() {
-        return { ignoreWhitespace: !!(byId('diffIgnoreWs') && byId('diffIgnoreWs').checked) };
+        return {
+            ignoreWhitespace: !!(byId('diffIgnoreWs') && byId('diffIgnoreWs').checked),
+            ignoreCase: !!(byId('diffIgnoreCase') && byId('diffIgnoreCase').checked),
+            ignoreBlankLines: !!(byId('diffIgnoreBlank') && byId('diffIgnoreBlank').checked)
+        };
     }
 
     function currentDiff() {
@@ -951,42 +963,142 @@
         parent.append(no);
     }
 
-    function appendDiffCode(parent, text) {
+    function appendDiffCode(parent, text, parts) {
         var code = document.createElement('code');
-        code.textContent = text === '' ? ' ' : text;
+        if (parts && parts.length) {
+            parts.forEach(function (part) {
+                if (part.type === 'same') {
+                    code.append(document.createTextNode(part.text));
+                    return;
+                }
+                var chunk = document.createElement('span');
+                chunk.className = 'tk-diff-chunk is-' + part.type;
+                chunk.textContent = part.text;
+                code.append(chunk);
+            });
+        } else {
+            code.textContent = text === '' ? ' ' : text;
+        }
         parent.append(code);
     }
 
+    function markDiffBlocks(result, blocks) {
+        var rows = result.querySelectorAll('[data-diff-row]');
+        blocks.forEach(function (block, blockIndex) {
+            for (var i = block.start; i <= block.end; i++) {
+                if (!rows[i]) continue;
+                rows[i].setAttribute('data-diff-block', String(blockIndex));
+                rows[i].classList.add('is-block');
+                if (blockIndex === state.diffIndex) rows[i].classList.add('is-current');
+            }
+        });
+    }
+
+    function renderDiffMap(blocks, total) {
+        var map = byId('diffMap');
+        if (!map) return;
+        map.replaceChildren();
+        if (!blocks.length || !total) {
+            map.hidden = true;
+            return;
+        }
+        map.hidden = false;
+        blocks.forEach(function (block, index) {
+            var mark = document.createElement('button');
+            mark.type = 'button';
+            mark.className = 'tk-diff-map-mark' + (index === state.diffIndex ? ' is-current' : '');
+            mark.style.top = ((block.start / total) * 100) + '%';
+            mark.style.height = Math.max(4, ((block.end - block.start + 1) / total) * 100) + '%';
+            mark.setAttribute('aria-label', String(index + 1));
+            mark.addEventListener('click', function () {
+                state.diffIndex = index;
+                focusDiffBlock();
+            });
+            map.append(mark);
+        });
+    }
+
+    function updateDiffNav() {
+        var indexEl = byId('diffIndex');
+        var total = state.diffBlocks.length;
+        if (indexEl) {
+            indexEl.textContent = total ? tf('tools.diff.index', { current: state.diffIndex + 1, total: total }) : t('tools.diff.none');
+        }
+        if (byId('diffPrev')) byId('diffPrev').disabled = total < 2;
+        if (byId('diffNext')) byId('diffNext').disabled = total < 2;
+    }
+
+    function focusDiffBlock() {
+        var result = byId('diffResult');
+        if (!result) return;
+        result.querySelectorAll('.is-current').forEach(function (row) {
+            row.classList.remove('is-current');
+        });
+        var current = result.querySelector('[data-diff-block="' + state.diffIndex + '"]');
+        result.querySelectorAll('[data-diff-block="' + state.diffIndex + '"]').forEach(function (row) {
+            row.classList.add('is-current');
+        });
+        if (current && current.scrollIntoView) current.scrollIntoView({ block: 'center', inline: 'nearest' });
+        renderDiffMap(state.diffBlocks, result.querySelectorAll('[data-diff-row]').length);
+        updateDiffNav();
+    }
+
+    function moveDiff(step) {
+        var total = state.diffBlocks.length;
+        if (!total) return;
+        state.diffIndex = (state.diffIndex + step + total) % total;
+        focusDiffBlock();
+    }
+
     function renderUnifiedDiff(result, diff) {
-        core.unifiedViewRows(diff).forEach(function (row) {
+        var paired = core.pairDiffRows(diff.rows, diffOptions());
+        var rows = [];
+        paired.forEach(function (row) {
+            if (row.type === 'same') {
+                rows.push({ type: 'same', mark: ' ', leftNo: row.leftNo, rightNo: row.rightNo, text: row.leftText, parts: null });
+                return;
+            }
+            if (row.leftNo != null) {
+                rows.push({ type: 'remove', mark: '-', leftNo: row.leftNo, rightNo: null, text: row.leftText, parts: row.leftParts });
+            }
+            if (row.rightNo != null) {
+                rows.push({ type: 'add', mark: '+', leftNo: null, rightNo: row.rightNo, text: row.rightText, parts: row.rightParts });
+            }
+        });
+        rows.forEach(function (row, index) {
             var line = document.createElement('div');
             line.className = 'tk-diff-line is-' + row.type;
+            line.setAttribute('data-diff-row', String(index));
             appendDiffNo(line, row.leftNo);
             appendDiffNo(line, row.rightNo);
             var mark = document.createElement('span');
             mark.className = 'tk-diff-mark';
             mark.textContent = row.mark;
             line.append(mark);
-            appendDiffCode(line, row.text);
+            appendDiffCode(line, row.text, row.parts);
             result.append(line);
         });
+        return rows;
     }
 
     function renderSplitDiff(result, diff) {
-        core.pairDiffRows(diff.rows).forEach(function (row) {
+        var paired = core.pairDiffRows(diff.rows, diffOptions());
+        paired.forEach(function (row, index) {
             var line = document.createElement('div');
             line.className = 'tk-diff-split-row';
+            line.setAttribute('data-diff-row', String(index));
             var left = document.createElement('div');
             left.className = 'tk-diff-pane ' + (row.type === 'same' ? 'is-same' : row.leftNo == null ? 'is-empty' : 'is-remove');
             appendDiffNo(left, row.leftNo);
-            appendDiffCode(left, row.leftNo == null ? '' : row.leftText);
+            appendDiffCode(left, row.leftNo == null ? '' : row.leftText, row.leftNo == null ? null : row.leftParts);
             var right = document.createElement('div');
             right.className = 'tk-diff-pane ' + (row.type === 'same' ? 'is-same' : row.rightNo == null ? 'is-empty' : 'is-add');
             appendDiffNo(right, row.rightNo);
-            appendDiffCode(right, row.rightNo == null ? '' : row.rightText);
+            appendDiffCode(right, row.rightNo == null ? '' : row.rightText, row.rightNo == null ? null : row.rightParts);
             line.append(left, right);
             result.append(line);
         });
+        return paired;
     }
 
     function renderDiff() {
@@ -996,8 +1108,11 @@
         if (!left || !right || !result) return;
         result.replaceChildren();
         result.classList.toggle('is-split', state.diffView === 'split');
+        state.diffBlocks = [];
         if (!left.value && !right.value) {
             setBanner(byId('diffBanner'), '', '');
+            renderDiffMap([], 0);
+            updateDiffNav();
             return;
         }
         try {
@@ -1006,10 +1121,16 @@
                 ? t('tools.diff.same')
                 : tf('tools.diff.summary', { added: diff.added, removed: diff.removed });
             setBanner(byId('diffBanner'), diff.added === 0 && diff.removed === 0 ? 'ok' : 'info', summary);
-            if (state.diffView === 'split') renderSplitDiff(result, diff);
-            else renderUnifiedDiff(result, diff);
+            var viewRows = state.diffView === 'split' ? renderSplitDiff(result, diff) : renderUnifiedDiff(result, diff);
+            state.diffBlocks = core.collectDiffBlocks(viewRows);
+            if (state.diffIndex >= state.diffBlocks.length) state.diffIndex = 0;
+            markDiffBlocks(result, state.diffBlocks);
+            renderDiffMap(state.diffBlocks, viewRows.length);
+            updateDiffNav();
         } catch (err) {
             setBanner(byId('diffBanner'), 'err', errorText(err));
+            renderDiffMap([], 0);
+            updateDiffNav();
         }
     }
 
@@ -1447,6 +1568,10 @@
             renderDiff();
         });
         byId('diffIgnoreWs').addEventListener('change', renderDiff);
+        byId('diffIgnoreCase').addEventListener('change', renderDiff);
+        byId('diffIgnoreBlank').addEventListener('change', renderDiff);
+        byId('diffPrev').addEventListener('click', function () { moveDiff(-1); });
+        byId('diffNext').addEventListener('click', function () { moveDiff(1); });
         byId('diffSwap').addEventListener('click', function () {
             var left = byId('diffLeft');
             var right = byId('diffRight');
@@ -1477,8 +1602,8 @@
             }
         });
         byId('diffSample').addEventListener('click', function () {
-            byId('diffLeft').value = 'alpha\nbeta\ngamma\nkeep';
-            byId('diffRight').value = 'alpha\nBETA\ngamma\nkeep\ndelta';
+            byId('diffLeft').value = '{\n  "name": "api",\n  "port": 8080,\n  "timeout": 30,\n  "retries": 3,\n  "debug": false,\n  "log": "info",\n  "hosts": ["localhost"]\n}';
+            byId('diffRight').value = '{\n  "name": "api",\n  "port": 8080,\n  "timeout": 45,\n  "retries": 3,\n  "debug": true,\n  "log": "info",\n  "hosts": ["localhost", "127.0.0.1"]\n}';
             state.diffLeftName = 'original';
             state.diffRightName = 'modified';
             setDiffFileLabel('left', null);

@@ -277,6 +277,42 @@ test('side-by-side pairing lines up replacements and leftover inserts', () => {
     assert.equal(paired[3].rightText, 'd');
 });
 
+test('ignore case and blank lines can hide config-only noise', () => {
+    const cased = core.diffLines('Port=80', 'port=80', { ignoreCase: true });
+    assert.equal(cased.added, 0);
+    assert.equal(cased.removed, 0);
+
+    const blank = core.diffLines('a\n\nb', 'a\nb', { ignoreBlankLines: true });
+    assert.equal(blank.added, 0);
+    assert.equal(blank.removed, 0);
+    assert.deepEqual(blank.rows.map((row) => [row.leftNo, row.rightNo]), [[1, 1], [3, 2]]);
+});
+
+test('intra-line diff highlights the changed config value', () => {
+    const parts = core.intraLineDiff('  "timeout": 30,', '  "timeout": 45,');
+    assert.equal(parts.left.some((part) => part.type === 'remove' && part.text.includes('30')), true);
+    assert.equal(parts.right.some((part) => part.type === 'add' && part.text.includes('45')), true);
+    assert.equal(parts.left.some((part) => part.type === 'same' && part.text.includes('timeout')), true);
+    const flags = core.intraLineDiff('"debug": false,', '"debug": true,');
+    assert.equal(flags.left.some((part) => part.type === 'remove' && part.text === 'false'), true);
+    assert.equal(flags.right.some((part) => part.type === 'add' && part.text === 'true'), true);
+
+    const paired = core.pairDiffRows(core.diffLines('timeout=30\nport=80', 'timeout=45\nport=80').rows);
+    assert.equal(paired[0].type, 'change');
+    assert.equal(paired[0].leftParts.some((part) => part.type === 'remove'), true);
+    const html = core.renderSideBySideHtml(core.diffLines('timeout=30', 'timeout=45'));
+    assert.match(html, /tk-diff-chunk is-remove/);
+    assert.match(html, /tk-diff-chunk is-add/);
+});
+
+test('diff blocks group neighbouring changes for previous and next navigation', () => {
+    const paired = core.pairDiffRows(core.diffLines('a\nb\nc\nd\ne', 'a\nB\nc\nD\ne').rows);
+    const blocks = core.collectDiffBlocks(paired);
+    assert.equal(blocks.length, 2);
+    assert.deepEqual(blocks[0], { start: 1, end: 1, index: 0 });
+    assert.deepEqual(blocks[1], { start: 3, end: 3, index: 1 });
+});
+
 test('diff rendering escapes pasted markup and keeps line numbers', () => {
     const payload = '<img src=x onerror=alert(1)>';
     const diff = core.diffLines('safe', payload);

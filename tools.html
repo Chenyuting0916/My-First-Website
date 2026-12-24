@@ -115,7 +115,7 @@
                         <i class="fas fa-not-equal" aria-hidden="true"></i>
                         <span>
                             <strong data-i18n="tools.nav.diff">文字比較</strong>
-                            <small data-i18n="tools.nav.diffHint">比對兩份文字或檔案</small>
+                            <small data-i18n="tools.nav.diffHint">左右對照設定檔與文字</small>
                         </span>
                     </button>
                     <button type="button" class="tk-tab" role="tab" id="tab-letters" data-tool="letters" aria-selected="false" aria-controls="panel-letters">
@@ -514,16 +514,21 @@
                         <h2 class="tk-panel-title" data-i18n="tools.nav.diff">文字比較</h2>
                         <div class="tk-toolbar">
                             <div class="tk-seg" id="diffView" role="radiogroup" aria-label="view">
-                                <button type="button" data-view="unified" class="is-on" data-i18n="tools.diff.unified">單欄合併</button>
-                                <button type="button" data-view="split" data-i18n="tools.diff.split">左右並排</button>
+                                <button type="button" data-view="split" class="is-on" data-i18n="tools.diff.split">左右並排</button>
+                                <button type="button" data-view="unified" data-i18n="tools.diff.unified">單欄合併</button>
                             </div>
                             <label class="tk-check"><input type="checkbox" id="diffIgnoreWs"> <span data-i18n="tools.diff.ignoreWs">忽略空白</span></label>
+                            <label class="tk-check"><input type="checkbox" id="diffIgnoreCase"> <span data-i18n="tools.diff.ignoreCase">忽略大小寫</span></label>
+                            <label class="tk-check"><input type="checkbox" id="diffIgnoreBlank"> <span data-i18n="tools.diff.ignoreBlank">忽略空白行</span></label>
+                            <button type="button" class="tk-btn" id="diffPrev" data-i18n="tools.diff.prev">上一個差異</button>
+                            <span class="tk-diff-index" id="diffIndex">0 / 0</span>
+                            <button type="button" class="tk-btn" id="diffNext" data-i18n="tools.diff.next">下一個差異</button>
                             <button type="button" class="tk-btn" id="diffSwap" data-i18n="tools.diff.swap">對調</button>
                             <button type="button" class="tk-btn" id="diffCopy" data-i18n="tools.diff.copy">複製 unified diff</button>
                             <button type="button" class="tk-btn" id="diffSample" data-i18n="tools.sample">範例</button>
                             <button type="button" class="tk-btn" id="diffClear" data-i18n="tools.clear">清空</button>
                         </div>
-                        <p class="tk-hint" data-i18n="tools.diff.hint">以行為單位比較，結果類似 git diff。可以貼上文字，也可以把兩個文字檔拖進來。換行會先整理成同一種，最後一行後面的換行不算差異。</p>
+                        <p class="tk-hint" data-i18n="tools.diff.hint">預設左右並排，適合比對 JSON、YAML、INI、.env 這類設定。同一行裡改到的字會再標出來。可以貼上文字，也可以把兩個文字檔拖進來。</p>
                         <div class="tk-split">
                             <div>
                                 <label class="tk-label" for="diffLeft" data-i18n="tools.diff.left">原始文字</label>
@@ -531,7 +536,7 @@
                                 <div class="tk-drop tk-drop-compact" id="diffLeftDrop" tabindex="0" role="button">
                                     <strong data-i18n="tools.diff.dropLeft">把原始檔拖進來，或點這裡選擇</strong>
                                     <span id="diffLeftFile" data-i18n="tools.diff.dropHint">只在這台瀏覽器讀取，不會上傳</span>
-                                    <input id="diffLeftFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,text/*" hidden>
+                                    <input id="diffLeftFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,.env,.ini,.conf,.cfg,text/*" hidden>
                                 </div>
                             </div>
                             <div>
@@ -540,12 +545,15 @@
                                 <div class="tk-drop tk-drop-compact" id="diffRightDrop" tabindex="0" role="button">
                                     <strong data-i18n="tools.diff.dropRight">把修改後的檔拖進來，或點這裡選擇</strong>
                                     <span id="diffRightFile" data-i18n="tools.diff.dropHint">只在這台瀏覽器讀取，不會上傳</span>
-                                    <input id="diffRightFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,text/*" hidden>
+                                    <input id="diffRightFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,.env,.ini,.conf,.cfg,text/*" hidden>
                                 </div>
                             </div>
                         </div>
                         <p class="tk-banner" id="diffBanner" hidden></p>
-                        <div class="tk-diff" id="diffResult"></div>
+                        <div class="tk-diff-shell">
+                            <div class="tk-diff is-split" id="diffResult"></div>
+                            <div class="tk-diff-map" id="diffMap" hidden></div>
+                        </div>
                     </div>
                 </div>
 
