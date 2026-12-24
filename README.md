@@ -12,7 +12,7 @@ This repository is a static site. It introduces a C#/.NET backend engineer and h
 
 - **Home** (`index.html`): a short introduction, featured projects, high-level skills, and public contact links.
 - **About** (`about.html`): a brief background. Japanese study and JLPT N1 are mentioned. The full resume is omitted.
-- **Work** (`Portfolio.html`): public projects, starting with 觀值 and the developer tools. The filename is case-sensitive.
+- **Work** (`Portfolio.html`): public projects, starting with 觀值 and the developer tools, then earlier programs including Level and the Flask Japanese-learning site. The filename is case-sensitive.
 - **Other work** (`works.html`): a tree of links to those programs and to the developer tools. This is the personal site’s index of other apps.
 - **Tools** (`tools.html`): utilities that calculate in the browser after the page has loaded. The page is in this repository, but its header and footer do not link back to the personal site.
 - **Languages**: Traditional Chinese (default), English, and Japanese. Copy lives in `js/translations/`.

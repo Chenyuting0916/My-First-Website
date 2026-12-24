@@ -13,12 +13,13 @@
         "lead": "Yu-Ting Chen. I build C#/.NET backends, with a focus on microservices and system reliability.",
         "engineering": "I currently work on .NET backends. Earlier I also worked on REST and gRPC microservices.",
         "japan": "I studied Japanese in Tokyo. JLPT N1.",
-        "projects": "Public work includes 觀值, the developer tools, Discipline App, and TwStock.",
-        "life": "Outside work I ride and hike. LinkedIn or email is the way to reach me."
+        "projects": "Public work includes 觀值, the developer tools, Discipline App, TwStock, and an earlier Japanese-learning site.",
+        "life": "Outside work I ride and hike. LinkedIn or email is the way to reach me.",
+        "belief": "I treat technology as a tool for solving problems."
     },
     "works": {
         "pageTitle": "Other work — Tim Chen",
-        "description": "Links to 觀值, developer tools, Discipline App, TwStock, TimeMiner, and Level.",
+        "description": "Links to 觀值, developer tools, Discipline App, TwStock, TimeMiner, Level, and a Japanese learning site.",
         "title": "Other work",
         "lead": "These open as their own apps.",
         "note": "The developer tools live on this site, and that page does not link back here.",
@@ -45,7 +46,10 @@
         "timeminerBody": "A work-time log. It stores custom tables and records work time.",
         "levelTitle": "Level",
         "levelMeta": "Flutter · Firebase",
-        "levelBody": "A practice log built with Flutter and Firebase. It was on Google Play."
+        "levelBody": "A practice log built with Flutter and Firebase. It was on Google Play.",
+        "learnKind": "Learning tool",
+        "learnflaskTitle": "Japanese learning site",
+        "learnflaskBody": "A Flask site for Japanese vocabulary and JLPT practice."
     },
     "tools": {
         "pageTitle": "Developer tools",
@@ -368,13 +372,17 @@
         "aboutBody": "A backend engineer. I studied in Japan, and I like making systems reliable and tools that are easy to use.",
         "aboutMore": "More about me",
         "contactTitle": "Contact",
-        "contactLead": "For work or projects, GitHub, LinkedIn, or email is enough."
+        "contactLead": "For work or projects, GitHub, LinkedIn, or email is enough.",
+        "panelLabel": "What I work on",
+        "panel1": ".NET backends and microservices",
+        "panel2": "System reliability",
+        "panel3": "Public projects and developer tools"
     },
     "work": {
         "pageTitle": "Projects — Tim Chen",
         "description": "Public projects and developer tools by Tim Chen.",
         "title": "Projects",
-        "lead": "Only public work is listed here. Internal work details stay off this site.",
+        "lead": "These are the projects that can be opened in public.",
         "publicTitle": "Public projects",
         "flagshipTitle": "觀值",
         "flagshipBody": "A Taiwan value-investing and stock-screening site. It starts from business quality and long-term financials.",
@@ -387,6 +395,10 @@
         "timeminerBody": "A work-time log. It stores custom tables and records work time.",
         "levelBody": "A practice log built with Flutter and Firebase. It was on Google Play.",
         "demo": "Demo",
-        "source": "Source"
+        "source": "Source",
+        "learnflaskTitle": "Japanese learning site",
+        "learnflaskBody": "A Flask site for Japanese vocabulary and JLPT practice.",
+        "learnflaskAlt": "Japanese learning site screen",
+        "levelAlt": "Level practice log screen"
     }
 }

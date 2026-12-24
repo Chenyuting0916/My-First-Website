@@ -88,6 +88,11 @@ test('the works tree lists the public projects and opens the tools', () => {
     assert.match(html, /href="https:\/\/timeminer\.azurewebsites\.net\/"/);
     assert.match(html, /href="https:\/\/github\.com\/Chenyuting0916\/MinerMVC"/);
     assert.match(html, /href="https:\/\/github\.com\/Chenyuting0916\/Level"/);
+    assert.match(html, /href="https:\/\/github\.com\/Chenyuting0916\/LearnFlask"/);
+    assert.match(read('Portfolio.html'), /img\/work\/learnflask\.png/);
+    assert.match(read('Portfolio.html'), /img\/work\/level\.jpg/);
+    assert.equal(fs.existsSync(path.join(root, 'img/work/learnflask.png')), true);
+    assert.equal(fs.existsSync(path.join(root, 'img/work/level.jpg')), true);
     const toolLink = html.match(/<a[^>]*href="tools\.html"[^>]*>/);
     assert.ok(toolLink);
     assert.equal(/target=/.test(toolLink[0]), false);

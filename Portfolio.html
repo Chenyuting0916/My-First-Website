@@ -17,6 +17,7 @@
     <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
     <link rel="stylesheet" type="text/css" href="css/style.css">
     <link rel="stylesheet" type="text/css" href="css/site.css">
+    <link rel="stylesheet" type="text/css" href="css/redesign.css">
     <link rel="stylesheet" href="fonts/fontawesome/css/all.css">
     <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
     <script type="text/javascript" src="js/bootstrap.js"></script>
@@ -65,7 +66,7 @@
         <header class="site-hero">
             <p class="site-kicker">Tim Chen</p>
             <h1 data-i18n="work.title">作品</h1>
-            <p class="site-lead" data-i18n="work.lead">這裡只放可以公開的作品。工作上的內部細節不寫在網站上。</p>
+            <p class="site-lead" data-i18n="work.lead">這裡放可以公開打開的作品。</p>
         </header>
 
         <section class="site-block" id="public" aria-labelledby="public-title">
@@ -133,7 +134,8 @@
                 </div>
             </article>
 
-            <article class="site-card site-role" id="level">
+            <article class="site-card site-role site-project-card" id="level">
+                <img class="site-shot" src="img/work/level.jpg" alt="Level app" data-i18n-alt="work.levelAlt">
                 <div class="site-role-top">
                     <h3>Level</h3>
                 </div>
@@ -141,6 +143,18 @@
                 <p data-i18n="work.levelBody">用 Flutter 和 Firebase 做的練習紀錄，曾上架 Google Play。</p>
                 <div class="site-links">
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/Chenyuting0916/Level" data-i18n="work.source">原始碼</a>
+                </div>
+            </article>
+
+            <article class="site-card site-role site-project-card" id="learnflask">
+                <img class="site-shot" src="img/work/learnflask.png" alt="Japanese learning platform" data-i18n-alt="work.learnflaskAlt">
+                <div class="site-role-top">
+                    <h3 data-i18n="work.learnflaskTitle">日語學習平台</h3>
+                </div>
+                <p class="site-meta">Python · Flask</p>
+                <p data-i18n="work.learnflaskBody">用 Flask 做的日文單字與 JLPT 練習網站。</p>
+                <div class="site-links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Chenyuting0916/LearnFlask" data-i18n="work.source">原始碼</a>
                 </div>
             </article>
         </section>

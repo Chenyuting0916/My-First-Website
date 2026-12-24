@@ -1,0 +1,245 @@
+body.site-page,
+body.tools-page {
+    font-family: var(--sans);
+    background:
+        radial-gradient(1200px 420px at 12% -8%, rgba(154, 67, 48, 0.08), transparent 60%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--paper) 280px);
+}
+
+body.site-page h1,
+body.site-page h2,
+body.site-page .navbar-brand,
+body.tools-page .tk-brand {
+    font-family: var(--display);
+}
+
+body.site-page .navbar-custom,
+body.tools-page .tk-appbar {
+    background: rgba(20, 18, 16, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.site-page .navbar .container {
+    max-width: 1180px;
+}
+
+body.site-page .navbar-brand {
+    font-size: 22px;
+    letter-spacing: -0.03em;
+}
+
+body.site-page .navbar-custom .nav li a {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.site-wrap {
+    width: min(1180px, calc(100% - 40px));
+    margin-top: 28px;
+}
+
+.site-hero-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.7fr);
+    gap: 28px;
+    align-items: end;
+    padding: 36px 0 12px;
+}
+
+.site-hero h1 {
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+}
+
+.site-hero h1::after {
+    width: 56px;
+    height: 2px;
+    margin-top: 18px;
+}
+
+.site-hero .site-lead {
+    max-width: 38rem;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.site-hero-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+}
+
+.site-hero-panel ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-hero-panel li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 650;
+}
+
+.site-hero-panel li:first-child {
+    border-top: 0;
+}
+
+.site-block {
+    margin-top: 56px;
+}
+
+.site-block > h2,
+body.site-page .site-hero + .site-block > h2 {
+    font-family: var(--display);
+    font-size: 32px;
+    letter-spacing: -0.03em;
+}
+
+.site-card,
+.site-hero-panel,
+#contact {
+    border-radius: 24px;
+}
+
+.site-card {
+    padding: 24px;
+}
+
+.site-feature {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-feature .site-links,
+.site-project-card .site-links {
+    margin-top: auto;
+}
+
+.site-card.is-flagship {
+    background:
+        linear-gradient(180deg, #fffdf9 0%, #fbf4ee 100%);
+}
+
+.site-btn {
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 10px 18px;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.site-btn:hover,
+.site-btn:focus {
+    transform: translateY(-1px);
+}
+
+.site-chips li {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.site-shot {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+    background: var(--wash);
+}
+
+.site-project-card .site-shot {
+    max-height: 240px;
+}
+
+#level .site-shot {
+    width: min(220px, 100%);
+    max-height: 360px;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: contain;
+    background: #111;
+}
+
+.work-tree-root {
+    font-family: var(--display);
+}
+
+body.site-page #footer {
+    margin-top: 72px;
+    padding: 28px 0 32px;
+}
+
+body.tools-page {
+    background:
+        radial-gradient(900px 360px at 80% -10%, rgba(154, 67, 48, 0.08), transparent 55%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--paper) 240px);
+}
+
+body.tools-page .tk-appbar {
+    min-height: 68px;
+    padding: 12px 24px;
+}
+
+body.tools-page .tk-brand {
+    font-size: 24px;
+    letter-spacing: -0.03em;
+}
+
+.tk-tabs,
+.tk-card,
+body.tools-page .tk-panel {
+    border-radius: 22px;
+}
+
+.tk-tab {
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.tk-tab:hover {
+    transform: translateX(2px);
+}
+
+.tk-tab.is-active {
+    background: var(--accent-soft);
+}
+
+@media (max-width: 900px) {
+    body.tools-page .tk-tabs {
+        background: var(--paper);
+        padding-bottom: 10px;
+        box-shadow: 0 10px 16px rgba(244, 240, 232, 0.92);
+    }
+
+    .site-hero-home {
+        grid-template-columns: 1fr;
+    }
+
+    .site-hero h1 {
+        font-size: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-btn,
+    .site-card,
+    .tk-tab {
+        transition: none;
+    }
+
+    .site-btn:hover,
+    .site-card:hover,
+    .tk-tab:hover {
+        transform: none;
+    }
+}

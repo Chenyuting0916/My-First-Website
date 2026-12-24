@@ -1065,7 +1065,7 @@ body.tools-page [hidden] {
         overflow-x: auto;
         overflow-y: hidden;
         padding: 8px 0;
-        background: rgba(243, 239, 230, 0.94);
+        background: var(--paper);
         border: 0;
         border-radius: 0;
         box-shadow: none;

@@ -13,12 +13,13 @@
         "lead": "陳昱廷。C#／.NET でバックエンドをつくり、マイクロサービスとシステムの信頼性を見ています。",
         "engineering": "いまは .NET のバックエンドをしています。以前は REST／gRPC のマイクロサービスも担当しました。",
         "japan": "東京で日本語を学びました。JLPT N1 です。",
-        "projects": "公開している作品は観値、開発ツール、Discipline App、TwStock です。",
-        "life": "仕事の外では自転車と山歩きをします。連絡は LinkedIn かメールでお願いします。"
+        "projects": "公開している作品は観値、開発ツール、Discipline App、TwStock、そして以前の日本語学習サイトです。",
+        "life": "仕事の外では自転車と山歩きをします。連絡は LinkedIn かメールでお願いします。",
+        "belief": "技術は問題を解くための道具だと考えています。"
     },
     "works": {
         "pageTitle": "ほかの作品 — Tim Chen",
-        "description": "観値、開発ツール、Discipline App、TwStock、TimeMiner、Level へのリンクです。",
+        "description": "観値、開発ツール、Discipline App、TwStock、TimeMiner、Level、日本語学習サイトへのリンクです。",
         "title": "ほかの作品",
         "lead": "ここから別々の app を開けます。",
         "note": "開発ツールはこのサイトにありますが、そのページからここへ戻るリンクはありません。",
@@ -45,7 +46,10 @@
         "timeminerBody": "作業時間の記録。独自の表を作れ、作業時間も記録できます。",
         "levelTitle": "Level",
         "levelMeta": "Flutter · Firebase",
-        "levelBody": "Flutter と Firebase で作った練習記録で、Google Play に公開していました。"
+        "levelBody": "Flutter と Firebase で作った練習記録で、Google Play に公開していました。",
+        "learnKind": "学習ツール",
+        "learnflaskTitle": "日本語学習サイト",
+        "learnflaskBody": "Flask で作った日本語の単語と JLPT の練習サイトです。"
     },
     "tools": {
         "pageTitle": "開発ツール",
@@ -368,13 +372,17 @@
         "aboutBody": "バックエンドエンジニアです。日本で学び、システムを安定させることと、使いやすい道具をつくることが好きです。",
         "aboutMore": "もう少し知る",
         "contactTitle": "連絡先",
-        "contactLead": "仕事や作品の話は、GitHub、LinkedIn、メールで十分です。"
+        "contactLead": "仕事や作品の話は、GitHub、LinkedIn、メールで十分です。",
+        "panelLabel": "いま取り組んでいること",
+        "panel1": ".NET のバックエンドとマイクロサービス",
+        "panel2": "システムの信頼性",
+        "panel3": "公開作品と開発ツール"
     },
     "work": {
         "pageTitle": "作品 — Tim Chen",
         "description": "Tim Chen の公開作品と開発ツールです。",
         "title": "作品",
-        "lead": "ここには公開できる作品だけを置きます。仕事の内部の詳細は書きません。",
+        "lead": "公開して開ける作品を置いています。",
         "publicTitle": "公開プロジェクト",
         "flagshipTitle": "観値",
         "flagshipBody": "台湾株の価値投資と銘柄選びのサイトです。企業の質と長期の財務から見ます。",
@@ -387,6 +395,10 @@
         "timeminerBody": "作業時間の記録。独自の表を作れ、作業時間も残せます。",
         "levelBody": "Flutter と Firebase で作った練習の記録です。Google Play に公開したことがあります。",
         "demo": "デモ",
-        "source": "ソース"
+        "source": "ソース",
+        "learnflaskTitle": "日本語学習サイト",
+        "learnflaskBody": "Flask で作った日本語の単語と JLPT の練習サイトです。",
+        "learnflaskAlt": "日本語学習サイトの画面",
+        "levelAlt": "Level の練習記録の画面"
     }
 }
