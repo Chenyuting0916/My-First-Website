@@ -575,27 +575,63 @@
         return { bin: write(2), oct: write(8), dec: write(10), hex: write(16) };
     }
 
-    var DIFF_LINE_LIMIT = 400;
+    var DIFF_LINE_LIMIT = 2000;
+    var DIFF_CONTEXT = 3;
 
-    function diffLines(leftText, rightText) {
-        function linesOf(text) {
-            var normalized = String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-            if (normalized.charAt(normalized.length - 1) === '\n') normalized = normalized.slice(0, -1);
-            if (!normalized) return [];
-            return normalized.split('\n');
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDiffText(text) {
+        return String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    }
+
+    function linesOfDiff(text) {
+        var normalized = normalizeDiffText(text);
+        if (normalized.charAt(normalized.length - 1) === '\n') normalized = normalized.slice(0, -1);
+        if (!normalized) return [];
+        return normalized.split('\n');
+    }
+
+    function diffLineKey(line, options) {
+        var key = String(line == null ? '' : line);
+        if (options && options.ignoreWhitespace) key = key.replace(/\s+/g, ' ').trim();
+        if (options && options.ignoreCase) key = key.toLowerCase();
+        return key;
+    }
+
+    function numberedDiffLines(text, ignoreBlankLines) {
+        var lines = linesOfDiff(text);
+        var out = [];
+        for (var i = 0; i < lines.length; i++) {
+            if (ignoreBlankLines && !String(lines[i]).trim()) continue;
+            out.push({ no: i + 1, text: lines[i] });
         }
+        return out;
+    }
 
-        var left = linesOf(leftText);
-        var right = linesOf(rightText);
-        if (left.length > DIFF_LINE_LIMIT || right.length > DIFF_LINE_LIMIT) throw fail('too-large');
+    function diffLines(leftText, rightText, options) {
+        var opts = options || {};
+        var leftLines = linesOfDiff(leftText);
+        var rightLines = linesOfDiff(rightText);
+        if (leftLines.length > DIFF_LINE_LIMIT || rightLines.length > DIFF_LINE_LIMIT) throw fail('too-large');
 
+        var left = numberedDiffLines(leftText, !!opts.ignoreBlankLines);
+        var right = numberedDiffLines(rightText, !!opts.ignoreBlankLines);
+        var leftKeys = left.map(function (line) { return diffLineKey(line.text, opts); });
+        var rightKeys = right.map(function (line) { return diffLineKey(line.text, opts); });
         var n = left.length;
         var m = right.length;
         var lcs = new Array(n + 1);
         for (var i = 0; i <= n; i++) lcs[i] = new Uint16Array(m + 1);
         for (var row = n - 1; row >= 0; row--) {
             for (var col = m - 1; col >= 0; col--) {
-                lcs[row][col] = left[row] === right[col]
+                lcs[row][col] = leftKeys[row] === rightKeys[col]
                     ? lcs[row + 1][col + 1] + 1
                     : Math.max(lcs[row + 1][col], lcs[row][col + 1]);
             }
@@ -607,31 +643,392 @@
         var leftIndex = 0;
         var rightIndex = 0;
         while (leftIndex < n && rightIndex < m) {
-            if (left[leftIndex] === right[rightIndex]) {
-                rows.push({ type: 'same', text: left[leftIndex] });
+            if (leftKeys[leftIndex] === rightKeys[rightIndex]) {
+                rows.push({
+                    type: 'same',
+                    text: left[leftIndex].text,
+                    leftText: left[leftIndex].text,
+                    rightText: right[rightIndex].text,
+                    leftNo: left[leftIndex].no,
+                    rightNo: right[rightIndex].no
+                });
                 leftIndex++;
                 rightIndex++;
             } else if (lcs[leftIndex + 1][rightIndex] >= lcs[leftIndex][rightIndex + 1]) {
-                rows.push({ type: 'remove', text: left[leftIndex] });
+                rows.push({
+                    type: 'remove',
+                    text: left[leftIndex].text,
+                    leftText: left[leftIndex].text,
+                    rightText: '',
+                    leftNo: left[leftIndex].no,
+                    rightNo: null
+                });
                 removed++;
                 leftIndex++;
             } else {
-                rows.push({ type: 'add', text: right[rightIndex] });
+                rows.push({
+                    type: 'add',
+                    text: right[rightIndex].text,
+                    leftText: '',
+                    rightText: right[rightIndex].text,
+                    leftNo: null,
+                    rightNo: right[rightIndex].no
+                });
                 added++;
                 rightIndex++;
             }
         }
         while (leftIndex < n) {
-            rows.push({ type: 'remove', text: left[leftIndex] });
+            rows.push({
+                type: 'remove',
+                text: left[leftIndex].text,
+                leftText: left[leftIndex].text,
+                rightText: '',
+                leftNo: left[leftIndex].no,
+                rightNo: null
+            });
             removed++;
             leftIndex++;
         }
         while (rightIndex < m) {
-            rows.push({ type: 'add', text: right[rightIndex] });
+            rows.push({
+                type: 'add',
+                text: right[rightIndex].text,
+                leftText: '',
+                rightText: right[rightIndex].text,
+                leftNo: null,
+                rightNo: right[rightIndex].no
+            });
             added++;
             rightIndex++;
         }
-        return { rows: rows, added: added, removed: removed };
+        return {
+            rows: rows,
+            added: added,
+            removed: removed,
+            leftCount: leftLines.length,
+            rightCount: rightLines.length
+        };
+    }
+
+    function tokenizeDiffLine(line) {
+        var text = String(line == null ? '' : line);
+        var tokens = text.match(/(\s+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z0-9_.:-]+|[^A-Za-z0-9_\s]+)/g);
+        return tokens || (text ? [text] : []);
+    }
+
+    function tokenKey(token, options) {
+        return diffLineKey(token, options);
+    }
+
+    function lcsTable(left, right, equal) {
+        var n = left.length;
+        var m = right.length;
+        var table = new Array(n + 1);
+        for (var i = 0; i <= n; i++) table[i] = new Uint16Array(m + 1);
+        for (var row = n - 1; row >= 0; row--) {
+            for (var col = m - 1; col >= 0; col--) {
+                table[row][col] = equal(left[row], right[col])
+                    ? table[row + 1][col + 1] + 1
+                    : Math.max(table[row + 1][col], table[row][col + 1]);
+            }
+        }
+        return table;
+    }
+
+    function charDiffParts(leftText, rightText, options) {
+        var left = String(leftText == null ? '' : leftText).split('');
+        var right = String(rightText == null ? '' : rightText).split('');
+        if (left.length > 240 || right.length > 240) {
+            return {
+                left: leftText ? [{ type: 'remove', text: leftText }] : [],
+                right: rightText ? [{ type: 'add', text: rightText }] : []
+            };
+        }
+        var table = lcsTable(left, right, function (a, b) {
+            return tokenKey(a, options) === tokenKey(b, options);
+        });
+        var leftParts = [];
+        var rightParts = [];
+        var i = 0;
+        var j = 0;
+        function push(list, type, text) {
+            if (!text) return;
+            var last = list[list.length - 1];
+            if (last && last.type === type) last.text += text;
+            else list.push({ type: type, text: text });
+        }
+        while (i < left.length && j < right.length) {
+            if (tokenKey(left[i], options) === tokenKey(right[j], options)) {
+                push(leftParts, 'same', left[i]);
+                push(rightParts, 'same', right[j]);
+                i++;
+                j++;
+            } else if (table[i + 1][j] >= table[i][j + 1]) {
+                push(leftParts, 'remove', left[i]);
+                i++;
+            } else {
+                push(rightParts, 'add', right[j]);
+                j++;
+            }
+        }
+        while (i < left.length) push(leftParts, 'remove', left[i++]);
+        while (j < right.length) push(rightParts, 'add', right[j++]);
+        return { left: leftParts, right: rightParts };
+    }
+
+    function intraLineDiff(leftText, rightText, options) {
+        var leftTokens = tokenizeDiffLine(leftText);
+        var rightTokens = tokenizeDiffLine(rightText);
+        var table = lcsTable(leftTokens, rightTokens, function (a, b) {
+            return tokenKey(a, options) === tokenKey(b, options);
+        });
+        var leftParts = [];
+        var rightParts = [];
+        var i = 0;
+        var j = 0;
+        function push(list, type, text) {
+            if (!text) return;
+            var last = list[list.length - 1];
+            if (last && last.type === type) last.text += text;
+            else list.push({ type: type, text: text });
+        }
+        while (i < leftTokens.length && j < rightTokens.length) {
+            if (tokenKey(leftTokens[i], options) === tokenKey(rightTokens[j], options)) {
+                push(leftParts, 'same', leftTokens[i]);
+                push(rightParts, 'same', rightTokens[j]);
+                i++;
+                j++;
+            } else if (table[i + 1][j] >= table[i][j + 1]) {
+                if (j < rightTokens.length && table[i + 1][j + 1] >= table[i + 1][j] && table[i + 1][j + 1] >= table[i][j + 1]) {
+                    var leftToken = leftTokens[i];
+                    var rightToken = rightTokens[j];
+                    var shared = 0;
+                    while (shared < leftToken.length && shared < rightToken.length && leftToken.charAt(shared) === rightToken.charAt(shared)) shared++;
+                    var tail = 0;
+                    while (
+                        tail < leftToken.length - shared &&
+                        tail < rightToken.length - shared &&
+                        leftToken.charAt(leftToken.length - 1 - tail) === rightToken.charAt(rightToken.length - 1 - tail)
+                    ) tail++;
+                    if (shared + tail >= Math.min(leftToken.length, rightToken.length) * 0.4) {
+                        var refined = charDiffParts(leftToken, rightToken, options);
+                        refined.left.forEach(function (part) { push(leftParts, part.type, part.text); });
+                        refined.right.forEach(function (part) { push(rightParts, part.type, part.text); });
+                    } else {
+                        push(leftParts, 'remove', leftToken);
+                        push(rightParts, 'add', rightToken);
+                    }
+                    i++;
+                    j++;
+                } else {
+                    push(leftParts, 'remove', leftTokens[i]);
+                    i++;
+                }
+            } else {
+                push(rightParts, 'add', rightTokens[j]);
+                j++;
+            }
+        }
+        while (i < leftTokens.length) {
+            push(leftParts, 'remove', leftTokens[i]);
+            i++;
+        }
+        while (j < rightTokens.length) {
+            push(rightParts, 'add', rightTokens[j]);
+            j++;
+        }
+        return { left: leftParts, right: rightParts };
+    }
+
+    function pairDiffRows(rows, options) {
+        var list = Array.isArray(rows) ? rows : [];
+        var paired = [];
+        var index = 0;
+        while (index < list.length) {
+            var row = list[index];
+            if (row.type === 'same') {
+                paired.push({
+                    type: 'same',
+                    leftNo: row.leftNo,
+                    rightNo: row.rightNo,
+                    leftText: row.leftText != null ? row.leftText : row.text,
+                    rightText: row.rightText != null ? row.rightText : row.text,
+                    leftParts: null,
+                    rightParts: null
+                });
+                index++;
+                continue;
+            }
+            var removes = [];
+            var adds = [];
+            while (index < list.length && list[index].type === 'remove') {
+                removes.push(list[index]);
+                index++;
+            }
+            while (index < list.length && list[index].type === 'add') {
+                adds.push(list[index]);
+                index++;
+            }
+            var count = Math.max(removes.length, adds.length);
+            for (var i = 0; i < count; i++) {
+                var left = removes[i] || null;
+                var right = adds[i] || null;
+                var item = {
+                    type: left && right ? 'change' : left ? 'remove' : 'add',
+                    leftNo: left ? left.leftNo : null,
+                    rightNo: right ? right.rightNo : null,
+                    leftText: left ? left.text : '',
+                    rightText: right ? right.text : '',
+                    leftParts: null,
+                    rightParts: null
+                };
+                if (left && right) {
+                    var parts = intraLineDiff(item.leftText, item.rightText, options);
+                    item.leftParts = parts.left;
+                    item.rightParts = parts.right;
+                }
+                paired.push(item);
+            }
+        }
+        return paired;
+    }
+
+    function collectDiffBlocks(rows) {
+        var list = Array.isArray(rows) ? rows : [];
+        var blocks = [];
+        var start = -1;
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].type !== 'same') {
+                if (start < 0) start = i;
+            } else if (start >= 0) {
+                blocks.push({ start: start, end: i - 1, index: blocks.length });
+                start = -1;
+            }
+        }
+        if (start >= 0) blocks.push({ start: start, end: list.length - 1, index: blocks.length });
+        return blocks;
+    }
+
+    function partsHtml(parts, fallback) {
+        if (!parts || !parts.length) return escapeHtml(fallback === '' ? ' ' : fallback);
+        return parts.map(function (part) {
+            var text = part.text === '' ? ' ' : part.text;
+            if (part.type === 'same') return escapeHtml(text);
+            return '<span class="tk-diff-chunk is-' + part.type + '">' + escapeHtml(text) + '</span>';
+        }).join('');
+    }
+
+    function hunkRange(start, count) {
+        if (count === 1) return String(start);
+        return start + ',' + count;
+    }
+
+    function formatUnifiedDiff(diff, options) {
+        var result = diff && Array.isArray(diff.rows) ? diff : { rows: [], added: 0, removed: 0 };
+        var oldName = (options && options.oldName) || 'original';
+        var newName = (options && options.newName) || 'modified';
+        var context = options && options.context != null ? options.context : DIFF_CONTEXT;
+        if (result.added === 0 && result.removed === 0) return '';
+
+        var rows = result.rows;
+        var changed = [];
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].type !== 'same') changed.push(i);
+        }
+        if (!changed.length) return '';
+
+        var groups = [];
+        var groupStart = Math.max(0, changed[0] - context);
+        var groupEnd = Math.min(rows.length - 1, changed[0] + context);
+        for (var c = 1; c < changed.length; c++) {
+            var nextStart = Math.max(0, changed[c] - context);
+            var nextEnd = Math.min(rows.length - 1, changed[c] + context);
+            if (nextStart <= groupEnd + 1) {
+                groupEnd = nextEnd;
+            } else {
+                groups.push([groupStart, groupEnd]);
+                groupStart = nextStart;
+                groupEnd = nextEnd;
+            }
+        }
+        groups.push([groupStart, groupEnd]);
+
+        var lines = ['--- ' + oldName, '+++ ' + newName];
+        groups.forEach(function (group) {
+            var slice = rows.slice(group[0], group[1] + 1);
+            var oldStart = 0;
+            var newStart = 0;
+            var oldCount = 0;
+            var newCount = 0;
+            slice.forEach(function (row) {
+                if (row.type !== 'add') {
+                    if (!oldStart) oldStart = row.leftNo || 0;
+                    oldCount++;
+                }
+                if (row.type !== 'remove') {
+                    if (!newStart) newStart = row.rightNo || 0;
+                    newCount++;
+                }
+            });
+            if (!oldCount) oldStart = slice[0] && slice[0].leftNo ? slice[0].leftNo : (slice[0] && slice[0].rightNo ? Math.max(0, slice[0].rightNo - 1) : 0);
+            if (!newCount) newStart = slice[0] && slice[0].rightNo ? slice[0].rightNo : (slice[0] && slice[0].leftNo ? Math.max(0, slice[0].leftNo - 1) : 0);
+            if (!oldStart && oldCount) oldStart = 1;
+            if (!newStart && newCount) newStart = 1;
+            lines.push('@@ -' + hunkRange(oldStart, oldCount) + ' +' + hunkRange(newStart, newCount) + ' @@');
+            slice.forEach(function (row) {
+                var mark = row.type === 'add' ? '+' : row.type === 'remove' ? '-' : ' ';
+                var text = row.type === 'add' ? (row.rightText != null ? row.rightText : row.text) : (row.leftText != null ? row.leftText : row.text);
+                lines.push(mark + text);
+            });
+        });
+        return lines.join('\n') + '\n';
+    }
+
+    function unifiedViewRows(diff) {
+        var rows = diff && Array.isArray(diff.rows) ? diff.rows : [];
+        return rows.map(function (row) {
+            return {
+                type: row.type,
+                mark: row.type === 'add' ? '+' : row.type === 'remove' ? '-' : ' ',
+                leftNo: row.leftNo,
+                rightNo: row.rightNo,
+                text: row.type === 'add' ? (row.rightText != null ? row.rightText : row.text) : (row.leftText != null ? row.leftText : row.text)
+            };
+        });
+    }
+
+    function renderUnifiedHtml(diff) {
+        return unifiedViewRows(diff).map(function (row) {
+            var leftNo = row.leftNo == null ? '' : String(row.leftNo);
+            var rightNo = row.rightNo == null ? '' : String(row.rightNo);
+            var text = row.text === '' ? ' ' : row.text;
+            return '<div class="tk-diff-line is-' + row.type + '">' +
+                '<span class="tk-diff-no">' + escapeHtml(leftNo) + '</span>' +
+                '<span class="tk-diff-no">' + escapeHtml(rightNo) + '</span>' +
+                '<span class="tk-diff-mark">' + escapeHtml(row.mark) + '</span>' +
+                '<code>' + escapeHtml(text) + '</code>' +
+                '</div>';
+        }).join('');
+    }
+
+    function renderSideBySideHtml(diff, options) {
+        return pairDiffRows(diff && diff.rows, options).map(function (row) {
+            var leftClass = row.type === 'same' ? 'is-same' : row.leftNo == null ? 'is-empty' : 'is-remove';
+            var rightClass = row.type === 'same' ? 'is-same' : row.rightNo == null ? 'is-empty' : 'is-add';
+            var leftText = row.leftText === '' && row.leftNo == null ? '' : (row.leftText === '' ? ' ' : row.leftText);
+            var rightText = row.rightText === '' && row.rightNo == null ? '' : (row.rightText === '' ? ' ' : row.rightText);
+            return '<div class="tk-diff-split-row">' +
+                '<div class="tk-diff-pane ' + leftClass + '">' +
+                '<span class="tk-diff-no">' + escapeHtml(row.leftNo == null ? '' : String(row.leftNo)) + '</span>' +
+                '<code>' + partsHtml(row.leftParts, leftText) + '</code>' +
+                '</div>' +
+                '<div class="tk-diff-pane ' + rightClass + '">' +
+                '<span class="tk-diff-no">' + escapeHtml(row.rightNo == null ? '' : String(row.rightNo)) + '</span>' +
+                '<code>' + partsHtml(row.rightParts, rightText) + '</code>' +
+                '</div>' +
+                '</div>';
+        }).join('');
     }
 
     function convertCase(text) {
@@ -717,6 +1114,14 @@
         testRegex: testRegex,
         convertRadix: convertRadix,
         diffLines: diffLines,
+        pairDiffRows: pairDiffRows,
+        intraLineDiff: intraLineDiff,
+        collectDiffBlocks: collectDiffBlocks,
+        formatUnifiedDiff: formatUnifiedDiff,
+        unifiedViewRows: unifiedViewRows,
+        renderUnifiedHtml: renderUnifiedHtml,
+        renderSideBySideHtml: renderSideBySideHtml,
+        escapeHtml: escapeHtml,
         convertCase: convertCase,
         convertLetterCase: convertLetterCase
     };

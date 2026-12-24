@@ -27,7 +27,7 @@
         "source": "Source",
         "toolsKind": "Tools",
         "toolsTitle": "Developer tools",
-        "toolsBody": "Timestamp, week number, JSON, YAML, hashes, encoding, JWT, URL, UUID, regex, base conversion, text diff, letter case, and identifier case. The calculations run in the browser.",
+        "toolsBody": "Timestamp, week number, JSON, YAML, hashes, encoding, JWT, URL, UUID, regex, base conversion, text and file diff, letter case, and identifier case. The calculations run in the browser.",
         "toolsMeta": "Calculated in the browser",
         "appKind": "App",
         "dataKind": "Data service",
@@ -78,7 +78,7 @@
             "radix": "Base",
             "radixHint": "Bin, oct, dec, hex",
             "diff": "Text diff",
-            "diffHint": "Compare two texts",
+            "diffHint": "Side-by-side config and text",
             "letters": "Letter case",
             "lettersHint": "Upper, lower, title",
             "case": "Naming",
@@ -256,7 +256,9 @@
             "yaml-missing": "The YAML parser did not load",
             "invalid-url": "Could not decode that",
             "invalid-regex": "That regular expression is invalid",
-            "too-large": "More than 400 lines. Shorten the text before comparing."
+            "too-large": "More than 2000 lines. Shorten the text before comparing.",
+            "not-text": "That does not look like a text file. Paste text or choose another file.",
+            "file-too-large": "The file is over 1.5 MB. Make it smaller before comparing."
         },
         "url": {
             "encode": "Encode component",
@@ -288,15 +290,30 @@
             "dec": "Decimal",
             "hex": "Hex"
         },
-        "pageDescription": "Timestamp, week number, JSON, YAML, hashes, encoding, JWT, URL, UUID, regex, base conversion, text diff, letter case, and identifier case in the browser.",
+        "pageDescription": "Timestamp, week number, JSON, YAML, hashes, encoding, JWT, URL, UUID, regex, base conversion, text and file diff, letter case, and identifier case in the browser.",
         "diff": {
-            "left": "Left",
-            "right": "Right",
+            "left": "Original text",
+            "right": "Changed text",
             "leftPlaceholder": "Paste the original text",
             "rightPlaceholder": "Paste the changed text",
             "summary": "{added} added, {removed} removed",
             "same": "The two texts match",
-            "hint": "Compared line by line. Newlines are normalized first, and a final newline does not count as a difference."
+            "hint": "Side by side by default, for JSON, YAML, INI, and .env files. Changed characters on the same line are marked. Paste text, or drop two text files.",
+            "unified": "Unified",
+            "split": "Side by side",
+            "ignoreWs": "Ignore whitespace",
+            "ignoreCase": "Ignore case",
+            "ignoreBlank": "Ignore blank lines",
+            "prev": "Previous difference",
+            "next": "Next difference",
+            "index": "{current} / {total}",
+            "none": "0 / 0",
+            "swap": "Swap",
+            "copy": "Copy unified diff",
+            "dropLeft": "Drop the original file, or click to choose",
+            "dropRight": "Drop the changed file, or click to choose",
+            "dropHint": "Read in this browser only. Nothing is uploaded.",
+            "fileMeta": "{name} · {size}"
         },
         "letters": {
             "input": "English",

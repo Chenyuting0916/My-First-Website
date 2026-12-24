@@ -215,16 +215,119 @@ test('line diff marks inserts, deletes, and matching line endings', () => {
     assert.equal(same.added, 0);
     assert.equal(same.removed, 0);
     assert.deepEqual(same.rows.map((row) => row.type), ['same', 'same', 'same']);
+    assert.deepEqual(same.rows.map((row) => [row.leftNo, row.rightNo]), [[1, 1], [2, 2], [3, 3]]);
 
     const changed = core.diffLines('a\nb\nc', 'a\nB\nc\nd');
     assert.equal(changed.removed, 1);
     assert.equal(changed.added, 2);
     assert.deepEqual(changed.rows.map((row) => row.type), ['same', 'remove', 'add', 'same', 'add']);
     assert.equal(changed.rows[2].text, 'B');
+    assert.equal(changed.rows[1].leftNo, 2);
+    assert.equal(changed.rows[1].rightNo, null);
+    assert.equal(changed.rows[2].leftNo, null);
+    assert.equal(changed.rows[2].rightNo, 2);
+    assert.equal(changed.rows[4].rightNo, 4);
 
-    assert.deepEqual(core.diffLines('', 'hi').rows, [{ type: 'add', text: 'hi' }]);
+    const inserted = core.diffLines('', 'hi').rows[0];
+    assert.equal(inserted.type, 'add');
+    assert.equal(inserted.text, 'hi');
+    assert.equal(inserted.rightNo, 1);
     assert.equal(core.diffLines('', '').rows.length, 0);
-    assert.throws(() => core.diffLines(('x\n').repeat(401), 'y'), (err) => err.code === 'too-large');
+    assert.throws(() => core.diffLines(('x\n').repeat(2001), 'y'), (err) => err.code === 'too-large');
+});
+
+test('ignore whitespace treats spacing-only edits as unchanged', () => {
+    const strict = core.diffLines('a  b\nc', 'a b\nc');
+    assert.equal(strict.removed, 1);
+    assert.equal(strict.added, 1);
+
+    const loose = core.diffLines('a  b\nc', 'a b\nc', { ignoreWhitespace: true });
+    assert.equal(loose.added, 0);
+    assert.equal(loose.removed, 0);
+    assert.deepEqual(loose.rows.map((row) => row.type), ['same', 'same']);
+    assert.equal(loose.rows[0].leftText, 'a  b');
+    assert.equal(loose.rows[0].rightText, 'a b');
+});
+
+test('unified diff uses git-style headers, hunks, and marks', () => {
+    const diff = core.diffLines('alpha\nbeta\ngamma', 'alpha\nBETA\ngamma\ndelta');
+    const text = core.formatUnifiedDiff(diff, { oldName: 'original', newName: 'modified' });
+    assert.equal(text, [
+        '--- original',
+        '+++ modified',
+        '@@ -1,3 +1,4 @@',
+        ' alpha',
+        '-beta',
+        '+BETA',
+        ' gamma',
+        '+delta',
+        ''
+    ].join('\n'));
+    assert.equal(core.formatUnifiedDiff(core.diffLines('same', 'same')), '');
+});
+
+test('side-by-side pairing lines up replacements and leftover inserts', () => {
+    const paired = core.pairDiffRows(core.diffLines('a\nb\nc', 'a\nB\nc\nd').rows);
+    assert.deepEqual(paired.map((row) => row.type), ['same', 'change', 'same', 'add']);
+    assert.equal(paired[1].leftText, 'b');
+    assert.equal(paired[1].rightText, 'B');
+    assert.equal(paired[1].leftNo, 2);
+    assert.equal(paired[1].rightNo, 2);
+    assert.equal(paired[3].leftNo, null);
+    assert.equal(paired[3].rightText, 'd');
+});
+
+test('ignore case and blank lines can hide config-only noise', () => {
+    const cased = core.diffLines('Port=80', 'port=80', { ignoreCase: true });
+    assert.equal(cased.added, 0);
+    assert.equal(cased.removed, 0);
+
+    const blank = core.diffLines('a\n\nb', 'a\nb', { ignoreBlankLines: true });
+    assert.equal(blank.added, 0);
+    assert.equal(blank.removed, 0);
+    assert.deepEqual(blank.rows.map((row) => [row.leftNo, row.rightNo]), [[1, 1], [3, 2]]);
+});
+
+test('intra-line diff highlights the changed config value', () => {
+    const parts = core.intraLineDiff('  "timeout": 30,', '  "timeout": 45,');
+    assert.equal(parts.left.some((part) => part.type === 'remove' && part.text.includes('30')), true);
+    assert.equal(parts.right.some((part) => part.type === 'add' && part.text.includes('45')), true);
+    assert.equal(parts.left.some((part) => part.type === 'same' && part.text.includes('timeout')), true);
+    const flags = core.intraLineDiff('"debug": false,', '"debug": true,');
+    assert.equal(flags.left.some((part) => part.type === 'remove' && part.text === 'false'), true);
+    assert.equal(flags.right.some((part) => part.type === 'add' && part.text === 'true'), true);
+
+    const paired = core.pairDiffRows(core.diffLines('timeout=30\nport=80', 'timeout=45\nport=80').rows);
+    assert.equal(paired[0].type, 'change');
+    assert.equal(paired[0].leftParts.some((part) => part.type === 'remove'), true);
+    const html = core.renderSideBySideHtml(core.diffLines('timeout=30', 'timeout=45'));
+    assert.match(html, /tk-diff-chunk is-remove/);
+    assert.match(html, /tk-diff-chunk is-add/);
+});
+
+test('diff blocks group neighbouring changes for previous and next navigation', () => {
+    const paired = core.pairDiffRows(core.diffLines('a\nb\nc\nd\ne', 'a\nB\nc\nD\ne').rows);
+    const blocks = core.collectDiffBlocks(paired);
+    assert.equal(blocks.length, 2);
+    assert.deepEqual(blocks[0], { start: 1, end: 1, index: 0 });
+    assert.deepEqual(blocks[1], { start: 3, end: 3, index: 1 });
+});
+
+test('diff rendering escapes pasted markup and keeps line numbers', () => {
+    const payload = '<img src=x onerror=alert(1)>';
+    const diff = core.diffLines('safe', payload);
+    const unified = core.renderUnifiedHtml(diff);
+    const split = core.renderSideBySideHtml(diff);
+    assert.equal(unified.includes('<img'), false);
+    assert.equal(split.includes('<img'), false);
+    assert.match(unified, /&lt;img src=x onerror=alert\(1\)&gt;/);
+    assert.match(split, /&lt;img src=x onerror=alert\(1\)&gt;/);
+    assert.match(unified, /tk-diff-no/);
+    assert.equal(core.escapeHtml('a&b<"\''), 'a&amp;b&lt;&quot;&#39;');
+    const view = core.unifiedViewRows(diff);
+    assert.equal(view[0].mark, '-');
+    assert.equal(view[1].mark, '+');
+    assert.equal(view[1].text, payload);
 });
 
 test('identifier case conversion splits camel, acronyms, and separators', () => {
