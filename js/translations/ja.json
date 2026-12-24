@@ -14,7 +14,7 @@
         "engineering": "いまは .NET のバックエンドをしています。以前は REST／gRPC のマイクロサービスも担当しました。",
         "japan": "東京で日本語を学びました。JLPT N1 です。",
         "projects": "公開している作品は観値、開発ツール、Discipline App、TwStock です。",
-        "life": "仕事の外では自転車と山歩きをします。履歴書の全文はこのサイトに置きません。連絡は LinkedIn かメールでお願いします。"
+        "life": "仕事の外では自転車と山歩きをします。連絡は LinkedIn かメールでお願いします。"
     },
     "works": {
         "pageTitle": "ほかの作品 — Tim Chen",
@@ -365,7 +365,7 @@
         "langJa": "日本語 JLPT N1",
         "langEn": "English",
         "aboutTitle": "プロフィール",
-        "aboutBody": "バックエンドエンジニアです。日本で学び、システムを安定させることと、使いやすい道具をつくることが好きです。履歴書の全文はこのサイトに置きません。",
+        "aboutBody": "バックエンドエンジニアです。日本で学び、システムを安定させることと、使いやすい道具をつくることが好きです。",
         "aboutMore": "もう少し知る",
         "contactTitle": "連絡先",
         "contactLead": "仕事や作品の話は、GitHub、LinkedIn、メールで十分です。"

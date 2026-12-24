@@ -14,7 +14,7 @@
         "engineering": "目前做 .NET 後端。先前也做過 REST／gRPC 微服務。",
         "projects": "公開作品有觀值、開發工具、Discipline App 和 TwStock。",
         "japan": "曾在東京讀日本語，JLPT N1。",
-        "life": "工作之外會騎車、爬山。完整履歷不放在這個網站上，聯絡請用 LinkedIn 或 Email。"
+        "life": "工作之外會騎車、爬山。聯絡請用 LinkedIn 或 Email。"
     },
     "works": {
         "pageTitle": "其他作品 — Tim Chen",
@@ -365,7 +365,7 @@
         "langJa": "日本語 JLPT N1",
         "langEn": "English",
         "aboutTitle": "關於",
-        "aboutBody": "後端工程師。曾在日本讀書，喜歡把系統做得可靠，也喜歡做順手的工具。完整履歷不放在這個網站上。",
+        "aboutBody": "後端工程師。曾在日本讀書，喜歡把系統做得可靠，也喜歡做順手的工具。",
         "aboutMore": "多認識一點",
         "contactTitle": "聯絡",
         "contactLead": "想聊工作或作品，用 GitHub、LinkedIn，或寫信就好。"

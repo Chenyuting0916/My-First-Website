@@ -14,7 +14,7 @@
         "engineering": "I currently work on .NET backends. Earlier I also worked on REST and gRPC microservices.",
         "japan": "I studied Japanese in Tokyo. JLPT N1.",
         "projects": "Public work includes 觀值, the developer tools, Discipline App, and TwStock.",
-        "life": "Outside work I ride and hike. The full resume is not on this site. LinkedIn or email is the way to reach me."
+        "life": "Outside work I ride and hike. LinkedIn or email is the way to reach me."
     },
     "works": {
         "pageTitle": "Other work — Tim Chen",
@@ -365,7 +365,7 @@
         "langJa": "Japanese, JLPT N1",
         "langEn": "English",
         "aboutTitle": "About",
-        "aboutBody": "A backend engineer. I studied in Japan, and I like making systems reliable and tools that are easy to use. The full resume is not on this site.",
+        "aboutBody": "A backend engineer. I studied in Japan, and I like making systems reliable and tools that are easy to use.",
         "aboutMore": "More about me",
         "contactTitle": "Contact",
         "contactLead": "For work or projects, GitHub, LinkedIn, or email is enough."
