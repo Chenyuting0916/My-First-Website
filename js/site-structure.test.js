@@ -103,6 +103,17 @@ test('pages pin jQuery 3.7.1 and a script policy that blocks inline handlers', (
     }
 });
 
+test('external links that open a new tab keep noopener and noreferrer', () => {
+    const pages = personalPages.concat(['tools.html']);
+    for (const name of pages) {
+        const html = read(name);
+        const links = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)];
+        for (const match of links) {
+            assert.match(match[0], /rel="noopener noreferrer"/, name + ' is missing noreferrer: ' + match[0]);
+        }
+    }
+});
+
 test('zh, en, and ja use the same translation keys', () => {
     const langs = ['zh', 'en', 'ja'].map((lang) => {
         const keys = [];

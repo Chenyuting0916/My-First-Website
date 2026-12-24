@@ -228,7 +228,8 @@ body.tools-page .navbar-custom .nav li.active a {
 }
 
 .site-hero {
-    margin-bottom: 22px;
+    margin-bottom: 28px;
+    padding: 8px 0 4px;
 }
 
 body.site-page .site-kicker {
@@ -240,8 +241,8 @@ body.site-page .site-kicker {
 }
 
 .site-hero h1 {
-    font-size: 44px;
-    letter-spacing: -0.035em;
+    font-size: 48px;
+    letter-spacing: -0.04em;
 }
 
 .site-hero h1::after {
@@ -457,6 +458,7 @@ body.site-page .site-role-top h3 {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: 16px;
 }
 
 .site-contact-links a {
@@ -487,8 +489,27 @@ body.site-page .site-label {
 .site-card {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.site-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 16px 34px rgba(28, 25, 21, 0.08);
+}
+
+.site-metrics .site-card {
+    border-left: 3px solid var(--accent);
+}
+
+#contact {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
     box-shadow: var(--shadow);
 }
 
@@ -923,8 +944,13 @@ body.site-page .timeline-link:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .site-shot img {
+    .site-shot img,
+    .site-card {
         transition: none;
+    }
+
+    .site-card:hover {
+        transform: none;
     }
 }
 
