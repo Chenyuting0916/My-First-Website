@@ -1,6 +1,6 @@
 # Tim Chen — Portfolio & Developer Tools
 
-個人網站：後端工程師 Tim Chen（陳昱廷／Yu-Ting Chen）的介紹、工作案例，以及在瀏覽器裡運算的開發工具。
+個人網站：後端工程師 Tim Chen（陳昱廷／Yu-Ting Chen）的公開介紹、作品，以及在瀏覽器裡運算的開發工具。完整履歷不放在這個網站上。
 
 Live site: [https://chenyuting0916.github.io/My-First-Website/](https://chenyuting0916.github.io/My-First-Website/)  
 Other work: [https://chenyuting0916.github.io/My-First-Website/works.html](https://chenyuting0916.github.io/My-First-Website/works.html)  
@@ -10,9 +10,9 @@ This repository is a static site. It introduces a C#/.NET backend engineer and h
 
 ## What is included
 
-- **Home** (`index.html`): role, three scoped results, short case links, experience, skills, and contact.
-- **About** (`about.html`): work history, public programs, Japanese language study and JLPT N1, and an engineering reading group.
-- **Work** (`Portfolio.html`): de-identified work cases, then public programs (Discipline App, TwStock, TimeMiner, Level). The filename is case-sensitive.
+- **Home** (`index.html`): a short introduction, featured projects, high-level skills, and public contact links.
+- **About** (`about.html`): a brief background. Japanese study and JLPT N1 are mentioned. The full resume is omitted.
+- **Work** (`Portfolio.html`): public projects, starting with 觀值 and the developer tools, then earlier programs including Level and the Flask Japanese-learning site. The filename is case-sensitive.
 - **Other work** (`works.html`): a tree of links to those programs and to the developer tools. This is the personal site’s index of other apps.
 - **Tools** (`tools.html`): utilities that calculate in the browser after the page has loaded. The page is in this repository, but its header and footer do not link back to the personal site.
 - **Languages**: Traditional Chinese (default), English, and Japanese. Copy lives in `js/translations/`.
