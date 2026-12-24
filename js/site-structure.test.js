@@ -50,14 +50,38 @@ test('the personal pages share one navigation and one footer', () => {
         'https://www.linkedin.com/in/yuting-chen-63738b135/',
         'mailto:tim376755000@gmail.com'
     ]);
-    for (const name of ['index.html', 'about.html', 'Portfolio.html']) {
-        assert.equal(read(name).includes('tools.html'), false);
+    for (const name of personalPages) {
+        assert.match(read(name), /href="tools\.html"/);
     }
 });
 
-test('the works tree is the only personal page that opens the tools', () => {
+test('personal pages stay free of resume internals and private contact details', () => {
+    const blocked = [
+        '75,000',
+        '75000',
+        '966-440-210',
+        '+886',
+        'incident',
+        'RCE',
+        '4,900',
+        '209k',
+        'TOEIC',
+        'Taipei, Taiwan'
+    ];
+    for (const name of personalPages.concat(['js/translations/zh.json', 'js/translations/en.json', 'js/translations/ja.json'])) {
+        const text = read(name);
+        for (const snippet of blocked) {
+            assert.equal(text.includes(snippet), false, name + ' still contains ' + snippet);
+        }
+    }
+    assert.match(read('index.html'), /https:\/\/tw-value-invest\.vercel\.app/);
+    assert.match(read('Portfolio.html'), /https:\/\/tw-value-invest\.vercel\.app/);
+});
+
+test('the works tree lists the public projects and opens the tools', () => {
     const html = read('works.html');
     assert.match(html, /href="tools\.html"/);
+    assert.match(html, /href="https:\/\/tw-value-invest\.vercel\.app"/);
     assert.match(html, /href="https:\/\/disciplineapp\.azurewebsites\.net\/"/);
     assert.match(html, /href="https:\/\/github\.com\/Chenyuting0916\/DisciplineApp"/);
     assert.match(html, /href="https:\/\/github\.com\/Chenyuting0916\/TwStock"/);

@@ -7,10 +7,10 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
     <title data-i18n="home.title">Tim Chen — 後端工程師</title>
     <link rel="icon" type="image/x-icon" href="img/happy.ico">
-    <meta name="description" data-i18n-content="home.description" content="Tim Chen（陳昱廷），C#／.NET 後端工程師。目前在 Gogoro 改善既有系統的效能與可靠性。">
+    <meta name="description" data-i18n-content="home.description" content="Tim Chen（陳昱廷），C#／.NET 後端工程師。關注微服務與系統可靠性。">
     <meta name="author" content="Tim Chen">
     <meta property="og:title" content="Tim Chen — 後端工程師">
-    <meta property="og:description" content="目前在 Gogoro 用 C#／.NET 做後端，處理既有系統的效能和可靠性。">
+    <meta property="og:description" content="C#／.NET 後端工程師。關注微服務與系統可靠性。">
     <meta property="og:url" content="https://chenyuting0916.github.io/My-First-Website/">
     <meta property="og:type" content="website">
     <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
@@ -39,7 +39,10 @@
                             <a class="nav-link" href="about.html" data-i18n="nav.about">關於</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="Portfolio.html" data-i18n="nav.portfolio">作品集</a>
+                            <a class="nav-link" href="Portfolio.html" data-i18n="nav.portfolio">作品</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tools.html" data-i18n="nav.tools">工具</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="works.html" data-i18n="nav.works">其他作品</a>
@@ -58,116 +61,101 @@
     </div>
 
     <main class="site-wrap" id="content">
-        <header class="site-hero">
+        <header class="site-hero site-hero-home">
             <p class="site-kicker" data-i18n="home.kicker">後端工程師</p>
             <h1>Tim Chen</h1>
-            <p class="site-lead" data-i18n="home.lead">陳昱廷。目前在 Gogoro 用 C#／.NET 做後端，處理既有系統的效能和可靠性。</p>
+            <p class="site-lead" data-i18n="home.lead">陳昱廷。用 C#／.NET 做後端，關注微服務和系統可靠性。這裡放公開作品和自己在用的開發工具。</p>
             <div class="site-actions">
-                <a class="site-btn" href="Portfolio.html#work" data-i18n="home.ctaWork">工作案例</a>
-                <a class="site-btn ghost" href="Portfolio.html#public" data-i18n="home.ctaPublic">公開專案</a>
-                <a class="site-btn ghost" href="works.html" data-i18n="home.ctaWorks">其他作品</a>
-                <a class="site-btn ghost" href="#contact" data-i18n="home.ctaContact">聯絡我</a>
-                <a class="site-text-link" href="https://github.com/Chenyuting0916" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="site-text-link" href="https://www.linkedin.com/in/yuting-chen-63738b135/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="site-btn" href="Portfolio.html" data-i18n="home.ctaProjects">看作品</a>
+                <a class="site-btn ghost" href="tools.html#diff" data-i18n="home.ctaTools">開發工具</a>
+                <a class="site-btn ghost" href="https://github.com/Chenyuting0916" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
         </header>
 
-        <section class="site-block" id="results" aria-labelledby="results-title">
-            <h2 id="results-title" data-i18n="home.resultsTitle">精選成果</h2>
-            <div class="site-metrics">
+        <section class="site-block" id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title" data-i18n="home.projectsTitle">精選作品</h2>
+            <div class="site-feature-grid">
+                <article class="site-card site-feature is-flagship">
+                    <p class="site-label" data-i18n="home.flagshipLabel">旗艦作品</p>
+                    <h3 data-i18n="home.flagshipTitle">觀值</h3>
+                    <p data-i18n="home.flagshipBody">台股價值投資與選股網站。從企業品質和長期財報出發，幫人看價格之外的價值。</p>
+                    <div class="site-links">
+                        <a class="site-text-link" href="https://tw-value-invest.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="home.openApp">打開網站</a>
+                    </div>
+                </article>
+                <article class="site-card site-feature">
+                    <p class="site-label" data-i18n="home.toolsLabel">開發工具</p>
+                    <h3 data-i18n="home.toolsTitle">瀏覽器裡的小工具</h3>
+                    <p data-i18n="home.toolsBody">時間戳、JSON、YAML，以及左右並排的文字與設定比較。計算都在這台瀏覽器完成。</p>
+                    <div class="site-links">
+                        <a class="site-text-link" href="tools.html#diff" data-i18n="home.openTools">打開工具</a>
+                    </div>
+                </article>
+            </div>
+            <div class="site-mini-grid">
                 <article class="site-card">
-                    <h3 data-i18n="home.result1Title">減少多餘的 fallback 呼叫</h3>
-                    <p data-i18n="home.result1Body">checksum 對不上時，同一個 fallback API 會再被呼叫一次。修好之後，這個 API 的每日呼叫從約 75,000 次降到 50 次以下。</p>
-                    <a class="site-text-link" href="Portfolio.html#checksum" data-i18n="home.readCase">閱讀案例</a>
+                    <h3>Discipline App</h3>
+                    <p data-i18n="home.disciplineBody">番茄鐘和每日任務。完成後累積經驗值，並接上 Google 日曆。</p>
                 </article>
                 <article class="site-card">
-                    <h3 data-i18n="home.result2Title">縮短部分 API 的回應時間</h3>
-                    <p data-i18n="home.result2Body">幾個回應超過 2 秒的 API，改善後大約是 200 毫秒。</p>
-                    <a class="site-text-link" href="Portfolio.html#latency" data-i18n="home.readCase">閱讀案例</a>
-                </article>
-                <article class="site-card">
-                    <h3 data-i18n="home.result3Title">補上並修好既有測試</h3>
-                    <p data-i18n="home.result3Body">既有單元測試從 41 個補到 240 個，並修好原本會失敗的測試。</p>
-                    <a class="site-text-link" href="Portfolio.html#notices" data-i18n="home.readCase">閱讀案例</a>
+                    <h3>TwStock</h3>
+                    <p data-i18n="home.twstockBody">台股資料服務。資料進 SQL Server，再用 API 查詢。</p>
                 </article>
             </div>
         </section>
 
-        <section class="site-block" id="experience" aria-labelledby="experience-title">
-            <h2 id="experience-title" data-i18n="home.experienceTitle">經歷</h2>
-            <article class="site-card site-role">
-                <div class="site-role-top">
-                    <h3><a href="https://www.gogoro.com/" target="_blank" rel="noopener noreferrer">Gogoro</a></h3>
-                    <span class="site-when" data-i18n="home.gogoroWhen">2026/03–至今</span>
-                </div>
-                <p class="site-meta" data-i18n="home.gogoroRole">.NET 後端開發</p>
-                <p data-i18n="home.gogoroBody">.NET 後端服務，以及既有系統的效能和可靠性。</p>
-            </article>
-            <article class="site-card site-role">
-                <div class="site-role-top">
-                    <h3><a href="https://www.titansoft.com/" target="_blank" rel="noopener noreferrer">Titansoft</a></h3>
-                    <span class="site-when" data-i18n="home.titansoftWhen">2020/08–2023/04</span>
-                </div>
-                <p class="site-meta" data-i18n="home.titansoftRole">Product Developer</p>
-                <p data-i18n="home.titansoftBody">C#／.NET 後端與 REST／gRPC 微服務，使用 SQL Server、Redis、Kafka。和團隊一起導入 integration testing，並辦過工程讀書會。含 2020 年實習。</p>
-            </article>
-            <article class="site-card site-role">
-                <div class="site-role-top">
-                    <h3 data-i18n="home.schoolName">東海大學資訊工程學系</h3>
-                    <span class="site-when" data-i18n="home.schoolWhen">2016–2020</span>
-                </div>
-                <p data-i18n="home.schoolBody">資訊工程學士。2019 International ICT Innovative Services Awards，資訊應用類第三名（大學專題，與同學共同完成）。</p>
-            </article>
-        </section>
-
         <section class="site-block" id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title" data-i18n="home.skillsTitle">技術</h2>
+            <h2 id="skills-title" data-i18n="home.skillsTitle">關注的方向</h2>
             <div class="site-skill-grid">
                 <article class="site-card">
-                    <h3 data-i18n="home.skillBackend">Backend</h3>
+                    <h3 data-i18n="home.skillBackend">Backend 與 .NET</h3>
                     <ul class="site-chips">
                         <li>C#</li>
-                        <li>.NET 8</li>
-                        <li>.NET Framework</li>
+                        <li>.NET</li>
                         <li>ASP.NET Core</li>
-                        <li>WCF</li>
                         <li>REST</li>
                         <li>gRPC</li>
                     </ul>
                 </article>
                 <article class="site-card">
-                    <h3 data-i18n="home.skillData">Data／Integration</h3>
+                    <h3 data-i18n="home.skillData">分散式與資料</h3>
                     <ul class="site-chips">
-                        <li>SQL Server</li>
-                        <li>Entity Framework</li>
-                        <li>Redis</li>
                         <li>Kafka</li>
+                        <li>Redis</li>
+                        <li>SQL Server</li>
                     </ul>
                 </article>
                 <article class="site-card">
-                    <h3 data-i18n="home.skillQuality">Quality</h3>
+                    <h3 data-i18n="home.skillCloud">雲端與觀測</h3>
                     <ul class="site-chips">
-                        <li>xUnit／NUnit</li>
-                        <li data-i18n="home.skillIntegration">integration testing</li>
-                        <li data-i18n="home.skillPerf">效能分析</li>
-                        <li>production troubleshooting</li>
+                        <li>AWS</li>
+                        <li>Docker</li>
+                        <li>Prometheus</li>
+                        <li>Grafana</li>
                     </ul>
                 </article>
                 <article class="site-card">
-                    <h3 data-i18n="home.skillDelivery">Delivery／Operations</h3>
+                    <h3 data-i18n="home.skillLang">語言</h3>
                     <ul class="site-chips">
-                        <li>GitLab CI/CD</li>
-                        <li>PowerShell</li>
-                        <li data-i18n="home.skillK8s">Docker／Kubernetes 使用經驗</li>
-                        <li>log／monitoring</li>
+                        <li data-i18n="home.langZh">中文</li>
+                        <li data-i18n="home.langJa">日本語 JLPT N1</li>
+                        <li data-i18n="home.langEn">English</li>
                     </ul>
                 </article>
             </div>
         </section>
 
+        <section class="site-block" id="about-preview" aria-labelledby="about-title">
+            <h2 id="about-title" data-i18n="home.aboutTitle">關於</h2>
+            <article class="site-card site-prose">
+                <p data-i18n="home.aboutBody">後端工程師。曾在日本讀書，喜歡把系統做得可靠，也喜歡做順手的工具。完整履歷不放在這個網站上。</p>
+                <a class="site-text-link" href="about.html" data-i18n="home.aboutMore">多認識一點</a>
+            </article>
+        </section>
+
         <section class="site-block" id="contact" aria-labelledby="contact-title">
             <h2 id="contact-title" data-i18n="home.contactTitle">聯絡</h2>
-            <p class="site-note" data-i18n="home.contactLead">GitHub、LinkedIn，或直接寫信。</p>
+            <p class="site-note" data-i18n="home.contactLead">想聊工作或作品，用 GitHub、LinkedIn，或寫信就好。</p>
             <div class="site-contact-links">
                 <a class="site-btn" href="mailto:tim376755000@gmail.com">tim376755000@gmail.com</a>
                 <a class="site-btn ghost" href="https://github.com/Chenyuting0916" target="_blank" rel="noopener noreferrer">GitHub</a>

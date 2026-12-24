@@ -360,6 +360,35 @@ body.site-page .site-kicker {
     margin-left: 8px;
 }
 
+.site-hero-home {
+    padding: 28px 0 8px;
+}
+
+.site-feature-grid,
+.site-mini-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.site-feature-grid {
+    grid-template-columns: 1.35fr 1fr;
+    margin-bottom: 18px;
+}
+
+.site-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-feature {
+    min-height: 220px;
+}
+
+.site-card.is-flagship,
+.site-role.is-flagship {
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(154, 77, 46, 0.08);
+}
+
 .site-metrics,
 .site-cases {
     display: grid;
@@ -895,7 +924,9 @@ body.site-page .timeline-link:hover {
     .site-grid,
     .site-skills,
     .site-metrics,
-    .site-cases {
+    .site-cases,
+    .site-feature-grid,
+    .site-mini-grid {
         grid-template-columns: 1fr;
     }
 
