@@ -27,7 +27,7 @@
         "source": "原始碼",
         "toolsKind": "工具",
         "toolsTitle": "開發工具",
-        "toolsBody": "時間戳、第幾週、JSON、YAML、雜湊、編碼、JWT、URL、UUID、正規表示式、進位轉換、文字差異、大小寫和命名轉換。計算在瀏覽器裡完成。",
+        "toolsBody": "時間戳、第幾週、JSON、YAML、雜湊、編碼、JWT、URL、UUID、正規表示式、進位轉換、文字與檔案比較、大小寫和命名轉換。計算在瀏覽器裡完成。",
         "toolsMeta": "在瀏覽器裡計算",
         "appKind": "App",
         "dataKind": "資料服務",
@@ -77,8 +77,8 @@
             "regexHint": "找符合的片段",
             "radix": "進位轉換",
             "radixHint": "二、八、十、十六進位",
-            "diff": "文字差異",
-            "diffHint": "比對兩段文字",
+            "diff": "文字比較",
+            "diffHint": "比對兩份文字或檔案",
             "letters": "大小寫",
             "lettersHint": "大寫、小寫、字首",
             "case": "命名轉換",
@@ -256,7 +256,9 @@
             "yaml-missing": "YAML 解析器沒有載入",
             "invalid-url": "這段內容解不開",
             "invalid-regex": "這個正規表示式不正確",
-            "too-large": "超過 400 行，請先縮短再比對"
+            "too-large": "超過 2000 行，請先縮短再比對",
+            "not-text": "這不像文字檔，請改貼文字或換一個檔",
+            "file-too-large": "檔案超過 1.5 MB，請先縮小再比較"
         },
         "url": {
             "encode": "編碼參數",
@@ -288,15 +290,24 @@
             "dec": "十進位",
             "hex": "十六進位"
         },
-        "pageDescription": "在瀏覽器裡使用的時間戳、第幾週、JSON、YAML、雜湊、編碼、JWT、URL、UUID、正規表示式、進位轉換、文字差異、大小寫與命名轉換。",
+        "pageDescription": "在瀏覽器裡使用的時間戳、第幾週、JSON、YAML、雜湊、編碼、JWT、URL、UUID、正規表示式、進位轉換、文字與檔案比較、大小寫與命名轉換。",
         "diff": {
-            "left": "左邊",
-            "right": "右邊",
+            "left": "原始文字",
+            "right": "修改後文字",
             "leftPlaceholder": "貼上原本的文字",
             "rightPlaceholder": "貼上改過的文字",
             "summary": "多了 {added} 行，少了 {removed} 行",
             "same": "兩段一樣",
-            "hint": "以行為單位比較。換行會先整理成同一種，最後一行後面的換行不算差異。"
+            "hint": "以行為單位比較，結果類似 git diff。可以貼上文字，也可以把兩個文字檔拖進來。換行會先整理成同一種，最後一行後面的換行不算差異。",
+            "unified": "單欄合併",
+            "split": "左右並排",
+            "ignoreWs": "忽略空白",
+            "swap": "對調",
+            "copy": "複製 unified diff",
+            "dropLeft": "把原始檔拖進來，或點這裡選擇",
+            "dropRight": "把修改後的檔拖進來，或點這裡選擇",
+            "dropHint": "只在這台瀏覽器讀取，不會上傳",
+            "fileMeta": "{name} · {size}"
         },
         "letters": {
             "input": "英文",

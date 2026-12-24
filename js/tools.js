@@ -18,8 +18,14 @@
         nowMs: 0,
         urlMode: 'encode',
         radixBase: 10,
-        regexFlags: { i: false, m: false }
+        regexFlags: { i: false, m: false },
+        diffView: 'unified',
+        diffLeftName: 'original',
+        diffRightName: 'modified',
+        diffLeftFile: null,
+        diffRightFile: null
     };
+    var DIFF_FILE_LIMIT = 1572864;
     var toastTimer = 0;
 
     var ZH = {
@@ -87,9 +93,17 @@
         'tools.errors.yaml-missing': 'YAML 解析器沒有載入',
         'tools.errors.invalid-url': '這段內容解不開',
         'tools.errors.invalid-regex': '這個正規表示式不正確',
-        'tools.errors.too-large': '超過 400 行，請先縮短再比對',
+        'tools.errors.too-large': '超過 2000 行，請先縮短再比對',
+        'tools.errors.not-text': '這不像文字檔，請改貼文字或換一個檔',
+        'tools.errors.file-too-large': '檔案超過 1.5 MB，請先縮小再比較',
         'tools.diff.summary': '多了 {added} 行，少了 {removed} 行',
         'tools.diff.same': '兩段一樣',
+        'tools.diff.fileMeta': '{name} · {size}',
+        'tools.diff.unified': '單欄合併',
+        'tools.diff.split': '左右並排',
+        'tools.diff.ignoreWs': '忽略空白',
+        'tools.diff.swap': '對調',
+        'tools.diff.copy': '複製 unified diff',
         'tools.url.protocol': '協定',
         'tools.url.host': '主機',
         'tools.url.path': '路徑',
@@ -922,35 +936,163 @@
         }
     }
 
+    function diffOptions() {
+        return { ignoreWhitespace: !!(byId('diffIgnoreWs') && byId('diffIgnoreWs').checked) };
+    }
+
+    function currentDiff() {
+        return core.diffLines(byId('diffLeft').value, byId('diffRight').value, diffOptions());
+    }
+
+    function appendDiffNo(parent, value) {
+        var no = document.createElement('span');
+        no.className = 'tk-diff-no';
+        no.textContent = value == null ? '' : String(value);
+        parent.append(no);
+    }
+
+    function appendDiffCode(parent, text) {
+        var code = document.createElement('code');
+        code.textContent = text === '' ? ' ' : text;
+        parent.append(code);
+    }
+
+    function renderUnifiedDiff(result, diff) {
+        core.unifiedViewRows(diff).forEach(function (row) {
+            var line = document.createElement('div');
+            line.className = 'tk-diff-line is-' + row.type;
+            appendDiffNo(line, row.leftNo);
+            appendDiffNo(line, row.rightNo);
+            var mark = document.createElement('span');
+            mark.className = 'tk-diff-mark';
+            mark.textContent = row.mark;
+            line.append(mark);
+            appendDiffCode(line, row.text);
+            result.append(line);
+        });
+    }
+
+    function renderSplitDiff(result, diff) {
+        core.pairDiffRows(diff.rows).forEach(function (row) {
+            var line = document.createElement('div');
+            line.className = 'tk-diff-split-row';
+            var left = document.createElement('div');
+            left.className = 'tk-diff-pane ' + (row.type === 'same' ? 'is-same' : row.leftNo == null ? 'is-empty' : 'is-remove');
+            appendDiffNo(left, row.leftNo);
+            appendDiffCode(left, row.leftNo == null ? '' : row.leftText);
+            var right = document.createElement('div');
+            right.className = 'tk-diff-pane ' + (row.type === 'same' ? 'is-same' : row.rightNo == null ? 'is-empty' : 'is-add');
+            appendDiffNo(right, row.rightNo);
+            appendDiffCode(right, row.rightNo == null ? '' : row.rightText);
+            line.append(left, right);
+            result.append(line);
+        });
+    }
+
     function renderDiff() {
         var left = byId('diffLeft');
         var right = byId('diffRight');
         var result = byId('diffResult');
         if (!left || !right || !result) return;
         result.replaceChildren();
+        result.classList.toggle('is-split', state.diffView === 'split');
         if (!left.value && !right.value) {
             setBanner(byId('diffBanner'), '', '');
             return;
         }
         try {
-            var diff = core.diffLines(left.value, right.value);
+            var diff = currentDiff();
             var summary = diff.added === 0 && diff.removed === 0
                 ? t('tools.diff.same')
                 : tf('tools.diff.summary', { added: diff.added, removed: diff.removed });
             setBanner(byId('diffBanner'), diff.added === 0 && diff.removed === 0 ? 'ok' : 'info', summary);
-            diff.rows.forEach(function (row) {
-                var line = document.createElement('div');
-                line.className = 'tk-diff-line is-' + row.type;
-                var mark = document.createElement('span');
-                mark.textContent = row.type === 'add' ? '+' : row.type === 'remove' ? '−' : ' ';
-                var text = document.createElement('code');
-                text.textContent = row.text === '' ? ' ' : row.text;
-                line.append(mark, text);
-                result.append(line);
-            });
+            if (state.diffView === 'split') renderSplitDiff(result, diff);
+            else renderUnifiedDiff(result, diff);
         } catch (err) {
             setBanner(byId('diffBanner'), 'err', errorText(err));
         }
+    }
+
+    function setDiffFileLabel(side, file) {
+        var label = byId(side === 'left' ? 'diffLeftFile' : 'diffRightFile');
+        if (!label) return;
+        if (side === 'left') state.diffLeftFile = file || null;
+        else state.diffRightFile = file || null;
+        if (!file) {
+            label.textContent = t('tools.diff.dropHint');
+            return;
+        }
+        label.textContent = tf('tools.diff.fileMeta', { name: file.name, size: formatSize(file.size) });
+    }
+
+    function looksLikeText(bytes) {
+        var limit = Math.min(bytes.length, 800);
+        for (var i = 0; i < limit; i++) {
+            if (bytes[i] === 0) return false;
+        }
+        return true;
+    }
+
+    function loadDiffFile(side, file) {
+        if (!file) return;
+        if (file.size > DIFF_FILE_LIMIT) {
+            setBanner(byId('diffBanner'), 'err', t('tools.errors.file-too-large'));
+            return;
+        }
+        file.arrayBuffer().then(function (buffer) {
+            var bytes = new Uint8Array(buffer);
+            if (!looksLikeText(bytes)) {
+                setBanner(byId('diffBanner'), 'err', t('tools.errors.not-text'));
+                return;
+            }
+            var text;
+            try {
+                text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+            } catch (e) {
+                setBanner(byId('diffBanner'), 'err', t('tools.errors.invalid-utf8'));
+                return;
+            }
+            if (side === 'left') {
+                byId('diffLeft').value = text;
+                state.diffLeftName = file.name || 'original';
+            } else {
+                byId('diffRight').value = text;
+                state.diffRightName = file.name || 'modified';
+            }
+            setDiffFileLabel(side, file);
+            renderDiff();
+        }).catch(function () {
+            setBanner(byId('diffBanner'), 'err', t('tools.errors.generic'));
+        });
+    }
+
+    function bindDiffDrop(dropId, inputId, side) {
+        var drop = byId(dropId);
+        var input = byId(inputId);
+        if (!drop || !input) return;
+        drop.addEventListener('click', function () { input.click(); });
+        drop.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                input.click();
+            }
+        });
+        input.addEventListener('change', function () {
+            if (input.files && input.files[0]) loadDiffFile(side, input.files[0]);
+        });
+        ['dragenter', 'dragover'].forEach(function (name) {
+            drop.addEventListener(name, function (event) {
+                event.preventDefault();
+                drop.classList.add('is-drag');
+            });
+        });
+        drop.addEventListener('dragleave', function () { drop.classList.remove('is-drag'); });
+        drop.addEventListener('drop', function (event) {
+            event.preventDefault();
+            drop.classList.remove('is-drag');
+            var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+            if (file) loadDiffFile(side, file);
+        });
     }
 
     function renderLetters() {
@@ -1285,17 +1427,90 @@
         });
         byId('radixIn').addEventListener('input', debounce(renderRadix, 60));
 
-        byId('diffLeft').addEventListener('input', debounce(renderDiff, 80));
-        byId('diffRight').addEventListener('input', debounce(renderDiff, 80));
+        byId('diffLeft').addEventListener('input', debounce(function () {
+            state.diffLeftName = 'original';
+            setDiffFileLabel('left', null);
+            renderDiff();
+        }, 80));
+        byId('diffRight').addEventListener('input', debounce(function () {
+            state.diffRightName = 'modified';
+            setDiffFileLabel('right', null);
+            renderDiff();
+        }, 80));
+        byId('diffView').addEventListener('click', function (event) {
+            var button = event.target.closest('[data-view]');
+            if (!button) return;
+            state.diffView = button.getAttribute('data-view') === 'split' ? 'split' : 'unified';
+            byId('diffView').querySelectorAll('[data-view]').forEach(function (el) {
+                el.classList.toggle('is-on', el === button);
+            });
+            renderDiff();
+        });
+        byId('diffIgnoreWs').addEventListener('change', renderDiff);
+        byId('diffSwap').addEventListener('click', function () {
+            var left = byId('diffLeft');
+            var right = byId('diffRight');
+            var leftValue = left.value;
+            left.value = right.value;
+            right.value = leftValue;
+            var leftName = state.diffLeftName;
+            state.diffLeftName = state.diffRightName;
+            state.diffRightName = leftName;
+            var leftFile = state.diffLeftFile;
+            setDiffFileLabel('left', state.diffRightFile);
+            setDiffFileLabel('right', leftFile);
+            renderDiff();
+        });
+        byId('diffCopy').addEventListener('click', function () {
+            try {
+                if (!byId('diffLeft').value && !byId('diffRight').value) {
+                    copyText('');
+                    return;
+                }
+                var unified = core.formatUnifiedDiff(currentDiff(), {
+                    oldName: state.diffLeftName || 'original',
+                    newName: state.diffRightName || 'modified'
+                });
+                copyText(unified);
+            } catch (err) {
+                setBanner(byId('diffBanner'), 'err', errorText(err));
+            }
+        });
         byId('diffSample').addEventListener('click', function () {
-            byId('diffLeft').value = 'alpha\nbeta\ngamma';
-            byId('diffRight').value = 'alpha\nBETA\ngamma\ndelta';
+            byId('diffLeft').value = 'alpha\nbeta\ngamma\nkeep';
+            byId('diffRight').value = 'alpha\nBETA\ngamma\nkeep\ndelta';
+            state.diffLeftName = 'original';
+            state.diffRightName = 'modified';
+            setDiffFileLabel('left', null);
+            setDiffFileLabel('right', null);
             renderDiff();
         });
         byId('diffClear').addEventListener('click', function () {
             byId('diffLeft').value = '';
             byId('diffRight').value = '';
+            byId('diffLeftFileInput').value = '';
+            byId('diffRightFileInput').value = '';
+            state.diffLeftName = 'original';
+            state.diffRightName = 'modified';
+            setDiffFileLabel('left', null);
+            setDiffFileLabel('right', null);
             renderDiff();
+        });
+        bindDiffDrop('diffLeftDrop', 'diffLeftFileInput', 'left');
+        bindDiffDrop('diffRightDrop', 'diffRightFileInput', 'right');
+        ['diffLeft', 'diffRight'].forEach(function (id) {
+            var area = byId(id);
+            var side = id === 'diffLeft' ? 'left' : 'right';
+            ['dragenter', 'dragover'].forEach(function (name) {
+                area.addEventListener(name, function (event) {
+                    event.preventDefault();
+                });
+            });
+            area.addEventListener('drop', function (event) {
+                event.preventDefault();
+                var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+                if (file) loadDiffFile(side, file);
+            });
         });
 
         byId('lettersIn').addEventListener('input', debounce(renderLetters, 60));
@@ -1345,6 +1560,8 @@
         renderUrl();
         renderRegex();
         renderRadix();
+        setDiffFileLabel('left', state.diffLeftFile);
+        setDiffFileLabel('right', state.diffRightFile);
         renderDiff();
         renderLetters();
         renderCase();
