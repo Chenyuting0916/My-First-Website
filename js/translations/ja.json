@@ -350,7 +350,14 @@
         "searchPlaceholder": "ツールを検索",
         "searchEmpty": "一致するツールはありません",
         "navCollapse": "ツール一覧を閉じる",
-        "navExpand": "ツール一覧を開く"
+        "navExpand": "ツール一覧を開く",
+        "groups": {
+            "time": "時間",
+            "data": "データ",
+            "secure": "エンコードと安全",
+            "inspect": "調べる",
+            "text": "テキスト"
+        }
     },
     "home": {
         "title": "Tim Chen — バックエンドエンジニア",

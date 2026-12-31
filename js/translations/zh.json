@@ -350,7 +350,14 @@
         "searchPlaceholder": "搜尋工具",
         "searchEmpty": "沒有符合的工具",
         "navCollapse": "收合工具列",
-        "navExpand": "展開工具列"
+        "navExpand": "展開工具列",
+        "groups": {
+            "time": "時間",
+            "data": "資料",
+            "secure": "編碼與安全",
+            "inspect": "查找",
+            "text": "文字"
+        }
     },
     "home": {
         "title": "Tim Chen — 後端工程師",

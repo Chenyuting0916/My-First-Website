@@ -26,7 +26,7 @@
     <a class="skip-link" href="#content" data-i18n="nav.skip">跳到內容</a>
     <header class="tk-appbar">
         <button type="button" class="tk-nav-toggle" id="toolNavToggle" aria-controls="toolSidebar" aria-expanded="true" data-i18n-aria="tools.navCollapse" aria-label="收合工具列">
-            <span aria-hidden="true">☰</span>
+            <span class="tk-nav-toggle-bars" aria-hidden="true"></span>
         </button>
         <h1><a class="tk-brand" href="#timestamp" data-i18n="tools.title">開發工具</a></h1>
         <select id="langSelect" aria-label="Language">
@@ -42,59 +42,71 @@
             <div class="tk-sidebar" id="toolSidebar">
             <div class="tk-tool-search">
                 <label class="sr-only" for="toolSearch" data-i18n="tools.searchLabel">搜尋工具</label>
+                <i class="fas fa-search" aria-hidden="true"></i>
                 <input id="toolSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="tools.searchPlaceholder" placeholder="搜尋工具" aria-controls="toolTabs">
             </div>
             <p class="tk-tool-empty" id="toolSearchEmpty" hidden data-i18n="tools.searchEmpty">沒有符合的工具</p>
             <div class="tk-tabs" id="toolTabs" role="tablist" aria-label="tools">
-                <button type="button" class="tk-tab is-active" role="tab" id="tab-timestamp" data-tool="timestamp" aria-selected="true" aria-controls="panel-timestamp">
-                    <i class="fas fa-clock" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.timestamp">時間戳</strong>
-                        <small data-i18n="tools.nav.timestampHint">Unix time、日期、相對時間</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-week" data-tool="week" aria-selected="false" aria-controls="panel-week">
-                    <i class="fas fa-calendar-week" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.week">第幾週</strong>
-                        <small data-i18n="tools.nav.weekHint">今年、本月</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-json" data-tool="json" aria-selected="false" aria-controls="panel-json">
-                    <i class="fas fa-code" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.json">JSON</strong>
-                        <small data-i18n="tools.nav.jsonHint">格式化、壓縮、驗證</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-yaml" data-tool="yaml" aria-selected="false" aria-controls="panel-yaml">
-                    <i class="fas fa-file-code" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.yaml">YAML</strong>
-                        <small data-i18n="tools.nav.yamlHint">檢查，並和 JSON 互轉</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-md5" data-tool="md5" aria-selected="false" aria-controls="panel-md5">
-                    <i class="fas fa-fingerprint" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.md5">MD5</strong>
-                        <small data-i18n="tools.nav.md5Hint">文字與檔案校驗</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-codec" data-tool="codec" aria-selected="false" aria-controls="panel-codec">
-                    <i class="fas fa-exchange-alt" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.codec">編碼轉換</strong>
-                        <small data-i18n="tools.nav.codecHint">Base64 ↔ Hex</small>
-                    </span>
-                </button>
-                <button type="button" class="tk-tab" role="tab" id="tab-jwt" data-tool="jwt" aria-selected="false" aria-controls="panel-jwt">
-                    <i class="fas fa-key" aria-hidden="true"></i>
-                    <span>
-                        <strong data-i18n="tools.nav.jwt">JWT</strong>
-                        <small data-i18n="tools.nav.jwtHint">解碼與簽章驗證</small>
-                    </span>
-                </button>
+                <div class="tk-nav-group" data-group="time">
+                    <p class="tk-nav-group-title" data-i18n="tools.groups.time">時間</p>
+                    <button type="button" class="tk-tab is-active" role="tab" id="tab-timestamp" data-tool="timestamp" aria-selected="true" aria-controls="panel-timestamp">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.timestamp">時間戳</strong>
+                            <small data-i18n="tools.nav.timestampHint">Unix time、日期、相對時間</small>
+                        </span>
+                    </button>
+                    <button type="button" class="tk-tab" role="tab" id="tab-week" data-tool="week" aria-selected="false" aria-controls="panel-week">
+                        <i class="fas fa-calendar-week" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.week">第幾週</strong>
+                            <small data-i18n="tools.nav.weekHint">今年、本月</small>
+                        </span>
+                    </button>
+                </div>
+                <div class="tk-nav-group" data-group="data">
+                    <p class="tk-nav-group-title" data-i18n="tools.groups.data">資料</p>
+                    <button type="button" class="tk-tab" role="tab" id="tab-json" data-tool="json" aria-selected="false" aria-controls="panel-json">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.json">JSON</strong>
+                            <small data-i18n="tools.nav.jsonHint">格式化、壓縮、驗證</small>
+                        </span>
+                    </button>
+                    <button type="button" class="tk-tab" role="tab" id="tab-yaml" data-tool="yaml" aria-selected="false" aria-controls="panel-yaml">
+                        <i class="fas fa-file-code" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.yaml">YAML</strong>
+                            <small data-i18n="tools.nav.yamlHint">檢查，並和 JSON 互轉</small>
+                        </span>
+                    </button>
+                </div>
+                <div class="tk-nav-group" data-group="secure">
+                    <p class="tk-nav-group-title" data-i18n="tools.groups.secure">編碼與安全</p>
+                    <button type="button" class="tk-tab" role="tab" id="tab-md5" data-tool="md5" aria-selected="false" aria-controls="panel-md5">
+                        <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.md5">MD5</strong>
+                            <small data-i18n="tools.nav.md5Hint">文字與檔案校驗</small>
+                        </span>
+                    </button>
+                    <button type="button" class="tk-tab" role="tab" id="tab-codec" data-tool="codec" aria-selected="false" aria-controls="panel-codec">
+                        <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.codec">編碼轉換</strong>
+                            <small data-i18n="tools.nav.codecHint">Base64 ↔ Hex</small>
+                        </span>
+                    </button>
+                    <button type="button" class="tk-tab" role="tab" id="tab-jwt" data-tool="jwt" aria-selected="false" aria-controls="panel-jwt">
+                        <i class="fas fa-key" aria-hidden="true"></i>
+                        <span>
+                            <strong data-i18n="tools.nav.jwt">JWT</strong>
+                            <small data-i18n="tools.nav.jwtHint">解碼與簽章驗證</small>
+                        </span>
+                    </button>
+                </div>
+                <div class="tk-nav-group" data-group="inspect">
+                    <p class="tk-nav-group-title" data-i18n="tools.groups.inspect">查找</p>
                     <button type="button" class="tk-tab" role="tab" id="tab-url" data-tool="url" aria-selected="false" aria-controls="panel-url">
                         <i class="fas fa-link" aria-hidden="true"></i>
                         <span>
@@ -123,6 +135,9 @@
                             <small data-i18n="tools.nav.radixHint">二、八、十、十六進位</small>
                         </span>
                     </button>
+                </div>
+                <div class="tk-nav-group" data-group="text">
+                    <p class="tk-nav-group-title" data-i18n="tools.groups.text">文字</p>
                     <button type="button" class="tk-tab" role="tab" id="tab-diff" data-tool="diff" aria-selected="false" aria-controls="panel-diff">
                         <i class="fas fa-not-equal" aria-hidden="true"></i>
                         <span>
@@ -144,6 +159,7 @@
                             <small data-i18n="tools.nav.caseHint">駝峰、底線、連字號</small>
                         </span>
                     </button>
+                </div>
             </div>
             </div>
 
@@ -525,29 +541,54 @@
                 <div id="panel-diff" data-panel="diff" role="tabpanel" aria-labelledby="tab-diff" hidden>
                     <div class="tk-card">
                         <h2 class="tk-panel-title" data-i18n="tools.nav.diff">文字比較</h2>
-                        <div class="tk-toolbar">
-                            <div class="tk-seg" id="diffView" role="radiogroup" aria-label="view">
-                                <button type="button" data-view="split" class="is-on" data-i18n="tools.diff.split">左右並排</button>
-                                <button type="button" data-view="unified" data-i18n="tools.diff.unified">單欄合併</button>
+                        <div class="tk-toolbar tk-diff-toolbar">
+                            <div class="tk-diff-toolbar-main">
+                                <div class="tk-seg tk-seg-switch" id="diffView" role="radiogroup" aria-label="view">
+                                    <button type="button" data-view="split" class="is-on" data-i18n="tools.diff.split">左右並排</button>
+                                    <button type="button" data-view="unified" data-i18n="tools.diff.unified">單欄合併</button>
+                                </div>
+                                <div class="tk-diff-nav" role="group" aria-label="diff">
+                                    <button type="button" class="tk-btn tk-icon-btn" id="diffPrev">
+                                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                                        <span class="sr-only" data-i18n="tools.diff.prev">上一個差異</span>
+                                    </button>
+                                    <span class="tk-diff-index" id="diffIndex">0 / 0</span>
+                                    <button type="button" class="tk-btn tk-icon-btn" id="diffNext">
+                                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                        <span class="sr-only" data-i18n="tools.diff.next">下一個差異</span>
+                                    </button>
+                                </div>
+                                <div class="tk-zoom" role="group" aria-labelledby="diffZoomLabel">
+                                    <span class="sr-only" id="diffZoomLabel" data-i18n="tools.diff.zoomLabel">文字大小</span>
+                                    <button type="button" class="tk-btn tk-icon-btn" id="diffZoomOut">
+                                        <i class="fas fa-minus" aria-hidden="true"></i>
+                                        <span class="sr-only" data-i18n="tools.diff.zoomOut">縮小</span>
+                                    </button>
+                                    <span class="tk-diff-index" id="diffZoomValue">100%</span>
+                                    <button type="button" class="tk-btn tk-icon-btn" id="diffZoomIn">
+                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                        <span class="sr-only" data-i18n="tools.diff.zoomIn">放大</span>
+                                    </button>
+                                    <button type="button" class="tk-btn tk-icon-btn" id="diffZoomReset">
+                                        <i class="fas fa-undo" aria-hidden="true"></i>
+                                        <span class="sr-only" data-i18n="tools.diff.zoomReset">重設</span>
+                                    </button>
+                                </div>
                             </div>
-                            <label class="tk-check"><input type="checkbox" id="diffIgnoreWs"> <span data-i18n="tools.diff.ignoreWs">忽略空白</span></label>
-                            <label class="tk-check"><input type="checkbox" id="diffIgnoreCase"> <span data-i18n="tools.diff.ignoreCase">忽略大小寫</span></label>
-                            <label class="tk-check"><input type="checkbox" id="diffIgnoreBlank"> <span data-i18n="tools.diff.ignoreBlank">忽略空白行</span></label>
-                            <label class="tk-check"><input type="checkbox" id="diffWrap"> <span data-i18n="tools.diff.wrap">長行換行</span></label>
-                            <div class="tk-zoom" role="group" aria-labelledby="diffZoomLabel">
-                                <span class="sr-only" id="diffZoomLabel" data-i18n="tools.diff.zoomLabel">文字大小</span>
-                                <button type="button" class="tk-btn" id="diffZoomOut" data-i18n="tools.diff.zoomOut">縮小</button>
-                                <span class="tk-diff-index" id="diffZoomValue">100%</span>
-                                <button type="button" class="tk-btn" id="diffZoomIn" data-i18n="tools.diff.zoomIn">放大</button>
-                                <button type="button" class="tk-btn" id="diffZoomReset" data-i18n="tools.diff.zoomReset">重設</button>
+                            <div class="tk-diff-toolbar-side">
+                                <div class="tk-diff-options">
+                                    <label class="tk-check"><input type="checkbox" id="diffIgnoreWs"> <span data-i18n="tools.diff.ignoreWs">忽略空白</span></label>
+                                    <label class="tk-check"><input type="checkbox" id="diffIgnoreCase"> <span data-i18n="tools.diff.ignoreCase">忽略大小寫</span></label>
+                                    <label class="tk-check"><input type="checkbox" id="diffIgnoreBlank"> <span data-i18n="tools.diff.ignoreBlank">忽略空白行</span></label>
+                                    <label class="tk-check"><input type="checkbox" id="diffWrap"> <span data-i18n="tools.diff.wrap">長行換行</span></label>
+                                </div>
+                                <div class="tk-diff-actions">
+                                    <button type="button" class="tk-btn" id="diffSwap" data-i18n="tools.diff.swap">對調</button>
+                                    <button type="button" class="tk-btn" id="diffCopy" data-i18n="tools.diff.copy">複製 unified diff</button>
+                                    <button type="button" class="tk-btn" id="diffSample" data-i18n="tools.sample">範例</button>
+                                    <button type="button" class="tk-btn" id="diffClear" data-i18n="tools.clear">清空</button>
+                                </div>
                             </div>
-                            <button type="button" class="tk-btn" id="diffPrev" data-i18n="tools.diff.prev">上一個差異</button>
-                            <span class="tk-diff-index" id="diffIndex">0 / 0</span>
-                            <button type="button" class="tk-btn" id="diffNext" data-i18n="tools.diff.next">下一個差異</button>
-                            <button type="button" class="tk-btn" id="diffSwap" data-i18n="tools.diff.swap">對調</button>
-                            <button type="button" class="tk-btn" id="diffCopy" data-i18n="tools.diff.copy">複製 unified diff</button>
-                            <button type="button" class="tk-btn" id="diffSample" data-i18n="tools.sample">範例</button>
-                            <button type="button" class="tk-btn" id="diffClear" data-i18n="tools.clear">清空</button>
                         </div>
                         <p class="tk-hint" data-i18n="tools.diff.hint">預設左右並排，適合比對 JSON、YAML、INI、.env 這類設定。同一行裡改到的字會再標出來。可以貼上文字，也可以把兩個文字檔拖進來。</p>
                         <div class="tk-split">
@@ -555,6 +596,7 @@
                                 <label class="tk-label" for="diffLeft" data-i18n="tools.diff.left">原始文字</label>
                                 <textarea class="tk-area" id="diffLeft" spellcheck="false" data-i18n-placeholder="tools.diff.leftPlaceholder" placeholder="貼上原本的文字"></textarea>
                                 <div class="tk-drop tk-drop-compact" id="diffLeftDrop" tabindex="0" role="button">
+                                    <i class="fas fa-file-upload" aria-hidden="true"></i>
                                     <strong data-i18n="tools.diff.dropLeft">把原始檔拖進來，或點這裡選擇</strong>
                                     <span id="diffLeftFile" data-i18n="tools.diff.dropHint">只在這台瀏覽器讀取，不會上傳</span>
                                     <input id="diffLeftFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,.env,.ini,.conf,.cfg,text/*" hidden>
@@ -564,6 +606,7 @@
                                 <label class="tk-label" for="diffRight" data-i18n="tools.diff.right">修改後文字</label>
                                 <textarea class="tk-area" id="diffRight" spellcheck="false" data-i18n-placeholder="tools.diff.rightPlaceholder" placeholder="貼上改過的文字"></textarea>
                                 <div class="tk-drop tk-drop-compact" id="diffRightDrop" tabindex="0" role="button">
+                                    <i class="fas fa-file-upload" aria-hidden="true"></i>
                                     <strong data-i18n="tools.diff.dropRight">把修改後的檔拖進來，或點這裡選擇</strong>
                                     <span id="diffRightFile" data-i18n="tools.diff.dropHint">只在這台瀏覽器讀取，不會上傳</span>
                                     <input id="diffRightFileInput" type="file" accept=".txt,.md,.json,.js,.css,.html,.csv,.xml,.yml,.yaml,.log,.env,.ini,.conf,.cfg,text/*" hidden>
@@ -572,7 +615,13 @@
                         </div>
                         <p class="tk-banner" id="diffBanner" hidden></p>
                         <div class="tk-diff-shell">
-                            <div class="tk-diff is-split" id="diffResult"></div>
+                            <div class="tk-diff-frame">
+                                <div class="tk-diff-heads" id="diffHeads" hidden>
+                                    <div class="tk-diff-head" id="diffPaneLeftHead">original</div>
+                                    <div class="tk-diff-head" id="diffPaneRightHead">modified</div>
+                                </div>
+                                <div class="tk-diff is-split" id="diffResult"></div>
+                            </div>
                             <div class="tk-diff-map" id="diffMap" hidden></div>
                         </div>
                     </div>

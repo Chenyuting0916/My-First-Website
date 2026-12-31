@@ -175,11 +175,11 @@ body.tools-page .tk-panel {
 }
 
 .tk-tab {
-    transition: background 0.15s ease, transform 0.15s ease;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tk-tab:hover {
-    transform: translateX(2px);
+    transform: none;
 }
 
 .tk-tab.is-active {

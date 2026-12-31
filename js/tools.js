@@ -327,6 +327,7 @@
         try { localStorage.setItem('toolsNavCollapsed', state.navCollapsed ? '1' : '0'); } catch (err) {}
         if (state.navCollapsed) {
             document.querySelectorAll('.tk-tab').forEach(function (tab) { tab.hidden = false; });
+            document.querySelectorAll('.tk-nav-group').forEach(function (group) { group.hidden = false; });
             var empty = byId('toolSearchEmpty');
             if (empty) empty.hidden = true;
         } else {
@@ -345,6 +346,8 @@
         syncNavToggle();
         if (!restoreFocus) return;
         if (state.navOpen) {
+            var tabs = byId('toolTabs');
+            if (tabs) tabs.scrollTop = 0;
             var search = byId('toolSearch');
             if (search) search.focus();
         } else if (byId('toolNavToggle')) {
@@ -1172,6 +1175,28 @@
         return paired;
     }
 
+    function syncDiffHeads() {
+        var heads = byId('diffHeads');
+        var leftHead = byId('diffPaneLeftHead');
+        var rightHead = byId('diffPaneRightHead');
+        var left = byId('diffLeft');
+        var right = byId('diffRight');
+        if (!heads || !leftHead || !rightHead || !left || !right) return;
+        var hasText = !!(left.value || right.value);
+        heads.hidden = !hasText;
+        heads.classList.toggle('is-unified', state.diffView !== 'split');
+        if (state.diffView === 'split') {
+            leftHead.textContent = state.diffLeftName || 'original';
+            rightHead.hidden = false;
+            rightHead.textContent = state.diffRightName || 'modified';
+        } else {
+            leftHead.textContent = (state.diffLeftName || 'original') + ' · ' + (state.diffRightName || 'modified');
+            rightHead.hidden = true;
+        }
+        leftHead.title = leftHead.textContent;
+        rightHead.title = rightHead.textContent;
+    }
+
     function renderDiff() {
         var left = byId('diffLeft');
         var right = byId('diffRight');
@@ -1180,6 +1205,7 @@
         result.replaceChildren();
         result.classList.toggle('is-split', state.diffView === 'split');
         state.diffBlocks = [];
+        syncDiffHeads();
         if (!left.value && !right.value) {
             setBanner(byId('diffBanner'), '', '');
             renderDiffMap([], 0);
@@ -1250,6 +1276,9 @@
             var match = core.toolMatchesQuery(label ? label.textContent : '', hint ? hint.textContent : '', query);
             tab.hidden = !match;
             if (match) shown += 1;
+        });
+        document.querySelectorAll('.tk-nav-group').forEach(function (group) {
+            group.hidden = !group.querySelector('.tk-tab:not([hidden])');
         });
         var empty = byId('toolSearchEmpty');
         if (empty) empty.hidden = shown !== 0;
