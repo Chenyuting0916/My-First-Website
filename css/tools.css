@@ -1285,3 +1285,519 @@ body.tools-nav-collapsed .tk-tab {
         transition: none;
     }
 }
+
+/* Visual polish: sidebar, hamburger, and diff workspace */
+.tk-nav-toggle {
+    display: grid;
+    place-items: center;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.tk-nav-toggle:hover,
+.tk-nav-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.tk-nav-toggle:focus-visible {
+    outline: 2px solid #f0c2b4;
+    outline-offset: 2px;
+}
+
+.tk-nav-toggle-bars,
+.tk-nav-toggle-bars::before,
+.tk-nav-toggle-bars::after {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 99px;
+    background: #f6f1ea;
+}
+
+.tk-nav-toggle-bars {
+    position: relative;
+}
+
+.tk-nav-toggle-bars::before,
+.tk-nav-toggle-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.tk-nav-toggle-bars::before { top: -5px; }
+.tk-nav-toggle-bars::after { top: 5px; }
+
+.tk-shell {
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 20px;
+}
+
+body.tools-nav-collapsed .tk-shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+}
+
+body.tools-nav-collapsed .tk-nav-group-title {
+    display: none;
+}
+
+.tk-sidebar {
+    gap: 10px;
+}
+
+.tk-tool-search {
+    position: relative;
+}
+
+.tk-tool-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--faint);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.tk-tool-search input {
+    min-height: 42px;
+    padding: 8px 12px 8px 34px;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.tk-tool-search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(154, 67, 48, 0.16);
+}
+
+.tk-tabs {
+    gap: 10px;
+    padding: 10px 8px 12px;
+    border-radius: 22px;
+}
+
+.tk-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tk-nav-group-title {
+    margin: 4px 8px 4px;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.tk-tab {
+    min-height: 44px;
+    padding: 8px 8px;
+    border-radius: 14px;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tk-tab i {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.tk-tab:hover {
+    background: var(--wash);
+    transform: none;
+}
+
+.tk-tab.is-active {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px rgba(154, 67, 48, 0.12);
+}
+
+.tk-tab:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(154, 67, 48, 0.22);
+}
+
+body.tools-nav-collapsed .tk-tabs {
+    padding: 8px 6px;
+    overflow: visible;
+}
+
+body.tools-nav-collapsed .tk-sidebar {
+    overflow: visible;
+}
+
+body.tools-nav-collapsed .tk-tab {
+    min-height: 40px;
+    padding: 4px;
+}
+
+body.tools-nav-collapsed .tk-tab i {
+    width: 34px;
+    height: 34px;
+}
+
+body.tools-nav-collapsed .tk-tab::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+body.tools-nav-collapsed .tk-tab {
+    position: relative;
+}
+
+body.tools-nav-collapsed .tk-tab:hover::after,
+body.tools-nav-collapsed .tk-tab:focus-visible::after {
+    opacity: 1;
+}
+
+.tk-card {
+    border-radius: 22px;
+}
+
+.tk-btn {
+    min-height: 36px;
+    border-radius: 11px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tk-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.tk-diff-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--wash);
+}
+
+.tk-diff-toolbar-main,
+.tk-diff-toolbar-side,
+.tk-diff-options,
+.tk-diff-actions,
+.tk-diff-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.tk-diff-toolbar-main {
+    justify-content: space-between;
+}
+
+.tk-seg-switch {
+    margin: 0;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+}
+
+.tk-seg-switch button {
+    border: 0;
+    background: transparent;
+    min-height: 32px;
+    padding: 6px 12px;
+}
+
+.tk-seg-switch button.is-on {
+    background: var(--ink);
+    color: #fff;
+}
+
+.tk-diff-nav,
+.tk-zoom {
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.tk-diff-options .tk-check {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+}
+
+.tk-drop {
+    border-radius: 16px;
+    background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.9), var(--wash));
+}
+
+.tk-drop i {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.tk-drop:hover,
+.tk-drop:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.tk-diff-shell {
+    grid-template-columns: minmax(0, 1fr) 12px;
+    gap: 10px;
+}
+
+.tk-diff-frame {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-height: 520px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fbf8f2;
+}
+
+.tk-diff-heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--line);
+    background: #f3eee4;
+}
+
+.tk-diff-heads.is-unified {
+    grid-template-columns: 1fr;
+}
+
+.tk-diff-head {
+    min-width: 0;
+    padding: 8px 12px;
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tk-diff-head + .tk-diff-head {
+    border-left: 1px solid var(--line);
+}
+
+.tk-diff {
+    flex: 1 1 auto;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-family: "Cascadia Mono", "SFMono-Regular", "Sarasa Mono TC", "Noto Sans Mono CJK TC", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: calc(12.5px * var(--diff-zoom, 1));
+}
+
+.tk-diff-line.is-add,
+.tk-diff-pane.is-add {
+    background: #eaf6ee;
+    color: #145c32;
+}
+
+.tk-diff-line.is-remove,
+.tk-diff-pane.is-remove {
+    background: #fbeeee;
+    color: #8f2430;
+}
+
+.tk-diff-line.is-same,
+.tk-diff-pane.is-same {
+    color: #4f5848;
+}
+
+.tk-diff-chunk.is-remove {
+    background: #f0a8a8;
+    color: #6f1c26;
+}
+
+.tk-diff-chunk.is-add {
+    background: #8fd4a4;
+    color: #0d4f28;
+}
+
+.tk-diff-pane.is-empty {
+    background: #f4efe6;
+}
+
+.tk-diff-map {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #efe8dc;
+}
+
+.tk-diff-map-mark {
+    left: 2px;
+    right: 2px;
+    min-height: 6px;
+    background: #c56b55;
+}
+
+.tk-diff-map-mark.is-current {
+    background: var(--accent);
+}
+
+@media (max-width: 900px) {
+    .tk-diff-toolbar-main,
+    .tk-diff-toolbar-side {
+        align-items: stretch;
+    }
+
+    .tk-diff-heads.is-unified {
+        grid-template-columns: 1fr;
+    }
+
+    .tk-diff-heads.is-unified .tk-diff-head + .tk-diff-head {
+        display: none;
+    }
+
+    body.tools-nav-collapsed .tk-nav-group-title {
+        display: block;
+    }
+
+    body.tools-nav-collapsed .tk-tab::after {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html.tools-root {
+        --paper: #161310;
+        --wash: #1d1916;
+        --ink: #f3eee6;
+        --muted: #c9c0b5;
+        --faint: #b0a69b;
+        --line: #3b342d;
+        --line-strong: #554b41;
+        --accent: #e08a74;
+        --accent-soft: #3a241e;
+        --card: #221e1a;
+        --nav: #0e0c0b;
+        --nav-text: #d8d0c6;
+        --scroll: #5a5148;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    body.tools-page,
+    body.tools-page.site-page {
+        background:
+            radial-gradient(900px 360px at 80% -10%, rgba(224, 138, 116, 0.08), transparent 55%),
+            linear-gradient(180deg, #1b1714 0%, var(--paper) 240px);
+        color: var(--ink);
+    }
+
+    .tk-tool-search input,
+    .tk-field,
+    .tk-select,
+    .tk-area,
+    .tk-jwt,
+    .tk-claim,
+    .tk-seg-switch,
+    .tk-diff-nav,
+    .tk-zoom,
+    .tk-diff-options .tk-check {
+        background: var(--card);
+        color: var(--ink);
+    }
+
+    .tk-diff-frame,
+    .tk-diff {
+        background: #1b1815;
+    }
+
+    .tk-diff-heads {
+        background: #241f1b;
+    }
+
+    .tk-diff-line.is-add,
+    .tk-diff-pane.is-add {
+        background: #1c3326;
+        color: #b7e4c4;
+    }
+
+    .tk-diff-line.is-remove,
+    .tk-diff-pane.is-remove {
+        background: #3a2224;
+        color: #f0c2c6;
+    }
+
+    .tk-diff-line.is-same,
+    .tk-diff-pane.is-same {
+        color: #c2b8ad;
+    }
+
+    .tk-diff-chunk.is-add {
+        background: #2f6a45;
+        color: #e7f8ec;
+    }
+
+    .tk-diff-chunk.is-remove {
+        background: #7a3338;
+        color: #fdecee;
+    }
+
+    .tk-diff-pane.is-empty {
+        background: #191613;
+    }
+
+    .tk-diff-map {
+        background: #2a241f;
+    }
+
+    .tk-banner.ok { background: #1c3326; color: #b7e4c4; }
+    .tk-banner.err { background: #3a2224; color: #f0c2c6; }
+    .tk-banner.info { background: #243044; color: #c5d4f5; }
+
+    .tk-drop {
+        background: var(--wash);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-nav-toggle,
+    .tk-tab,
+    .tk-btn,
+    .tk-shell,
+    .tk-sidebar {
+        transition: none;
+    }
+}

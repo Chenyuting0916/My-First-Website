@@ -350,7 +350,14 @@
         "searchPlaceholder": "Search tools",
         "searchEmpty": "No matching tools",
         "navCollapse": "Collapse tool list",
-        "navExpand": "Expand tool list"
+        "navExpand": "Expand tool list",
+        "groups": {
+            "time": "Time",
+            "data": "Data",
+            "secure": "Encoding and security",
+            "inspect": "Inspect",
+            "text": "Text"
+        }
     },
     "home": {
         "title": "Tim Chen — Backend Engineer",
