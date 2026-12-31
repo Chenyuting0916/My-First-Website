@@ -167,6 +167,7 @@ body.tools-page .tk-brand {
     letter-spacing: -0.03em;
 }
 
+.tk-sidebar,
 .tk-tabs,
 .tk-card,
 body.tools-page .tk-panel {
@@ -186,7 +187,7 @@ body.tools-page .tk-panel {
 }
 
 @media (max-width: 900px) {
-    body.tools-page .tk-tabs {
+    body.tools-page .tk-sidebar {
         background: var(--paper);
         padding-bottom: 10px;
         box-shadow: 0 10px 16px rgba(244, 240, 232, 0.92);

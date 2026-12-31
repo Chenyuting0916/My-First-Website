@@ -320,7 +320,12 @@
             "dropLeft": "把原始檔拖進來，或點這裡選擇",
             "dropRight": "把修改後的檔拖進來，或點這裡選擇",
             "dropHint": "只在這台瀏覽器讀取，不會上傳",
-            "fileMeta": "{name} · {size}"
+            "fileMeta": "{name} · {size}",
+            "wrap": "長行換行",
+            "zoomOut": "縮小",
+            "zoomIn": "放大",
+            "zoomReset": "重設",
+            "zoomLabel": "文字大小"
         },
         "letters": {
             "input": "英文",
@@ -340,7 +345,12 @@
             "snake": "底線",
             "kebab": "連字號",
             "constant": "常數"
-        }
+        },
+        "searchLabel": "搜尋工具",
+        "searchPlaceholder": "搜尋工具",
+        "searchEmpty": "沒有符合的工具",
+        "navCollapse": "收合工具列",
+        "navExpand": "展開工具列"
     },
     "home": {
         "title": "Tim Chen — 後端工程師",

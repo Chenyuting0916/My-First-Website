@@ -29,11 +29,31 @@ body.tools-page .tk-appbar {
     z-index: 1020;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    justify-content: flex-start;
+    gap: 12px;
     min-height: 64px;
     padding: 10px 22px;
     background: var(--nav);
+}
+
+.tk-appbar #langSelect {
+    margin-left: auto;
+}
+
+.tk-nav-toggle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tk-nav-backdrop {
+    display: none;
 }
 
 .tk-brand {
@@ -121,6 +141,58 @@ body.tools-page [hidden] {
     gap: 18px;
     align-items: start;
     min-width: 0;
+    transition: grid-template-columns 0.18s ease;
+}
+
+body.tools-nav-collapsed .tk-shell {
+    grid-template-columns: 64px minmax(0, 1fr);
+}
+
+body.tools-nav-collapsed .tk-tool-search,
+body.tools-nav-collapsed .tk-tool-empty,
+body.tools-nav-collapsed .tk-tab span {
+    display: none;
+}
+
+body.tools-nav-collapsed .tk-tab {
+    justify-content: center;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.tk-sidebar {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+}
+
+.tk-tool-search input {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+}
+
+.tk-tool-empty {
+    margin: 0;
+    padding: 8px 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tk-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .tk-tabs {
@@ -129,10 +201,7 @@ body.tools-page [hidden] {
     gap: 2px;
     scrollbar-width: thin;
     scrollbar-color: var(--scroll) transparent;
-    position: sticky;
-    top: 76px;
-    max-height: calc(100vh - 96px);
-    max-height: calc(100dvh - 96px);
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 8px;
@@ -579,17 +648,18 @@ body.tools-page [hidden] {
     border-radius: 12px;
     background: #fbf8f2;
     font-family: "SFMono-Regular", "Cascadia Mono", "Sarasa Mono TC", Menlo, Consolas, monospace;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--diff-zoom, 1));
     line-height: 1.55;
     font-variant-ligatures: none;
 }
 
 .tk-diff-line {
     display: grid;
-    grid-template-columns: 3.2rem 3.2rem 1.4rem minmax(0, 1fr);
+    grid-template-columns: 3.2em 3.2em 1.4em minmax(0, 1fr);
     gap: 8px;
     padding: 1px 10px;
     white-space: pre;
+    min-width: 0;
 }
 
 .tk-diff-line span,
@@ -611,6 +681,9 @@ body.tools-page [hidden] {
 
 .tk-diff-line code,
 .tk-diff-pane code {
+    display: block;
+    min-width: 0;
+    overflow-x: auto;
     font-family: inherit;
     white-space: pre;
 }
@@ -656,12 +729,22 @@ body.tools-page [hidden] {
 
 .tk-diff-pane {
     display: grid;
-    grid-template-columns: 3.2rem minmax(0, 1fr);
+    grid-template-columns: 3.2em minmax(0, 1fr);
     gap: 8px;
     padding: 1px 10px;
     white-space: pre;
     min-width: 0;
+    overflow: hidden;
     border-right: 1px solid rgba(28, 25, 21, 0.06);
+}
+
+.tk-diff.is-wrap .tk-diff-line,
+.tk-diff.is-wrap .tk-diff-pane,
+.tk-diff.is-wrap .tk-diff-line code,
+.tk-diff.is-wrap .tk-diff-pane code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
 }
 
 .tk-diff-pane.is-empty {
@@ -1053,30 +1136,78 @@ body.tools-page [hidden] {
         max-width: 100%;
     }
 
+    .tk-shell {
+        display: block;
+    }
+
+    .tk-nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: rgba(20, 18, 16, 0.42);
+    }
+
+    .tk-nav-backdrop[hidden] {
+        display: none;
+    }
+
+    .tk-sidebar {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        width: min(280px, 86vw);
+        max-height: none;
+        padding: 12px;
+        background: var(--paper);
+        transform: translateX(-105%);
+        transition: transform 0.18s ease;
+        overflow: auto;
+    }
+
+    body.tools-nav-open .tk-sidebar {
+        transform: none;
+    }
+
+    body.tools-nav-collapsed .tk-tool-search,
+    body.tools-nav-collapsed .tk-tab span {
+        display: block;
+    }
+
+    body.tools-nav-collapsed .tk-tool-empty:not([hidden]) {
+        display: block;
+    }
+
+    body.tools-nav-collapsed .tk-tab {
+        justify-content: flex-start;
+    }
+
     .tk-tabs {
-        position: sticky;
-        top: 64px;
+        position: static;
+        top: auto;
         z-index: 20;
-        flex-direction: row;
+        flex-direction: column;
         width: 100%;
         min-width: 0;
         max-width: 100%;
         max-height: none;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 8px 0;
-        background: var(--paper);
-        border: 0;
-        border-radius: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 8px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
         box-shadow: none;
         margin: 0;
     }
 
     .tk-tab {
-        width: auto;
-        min-width: max-content;
-        background: var(--card);
-        border-color: var(--line);
+        width: 100%;
+        min-width: 0;
+        background: transparent;
+        border-color: transparent;
     }
 
     .tk-tab.is-active {
@@ -1107,12 +1238,9 @@ body.tools-page [hidden] {
         grid-template-columns: minmax(0, 1fr) 12px;
     }
 
-    .tk-diff-line,
-    .tk-diff-pane,
-    .tk-diff-line code,
-    .tk-diff-pane code {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
+    .tk-diff:not(.is-wrap) .tk-diff-pane,
+    .tk-diff:not(.is-wrap) .tk-diff-line {
+        overflow: hidden;
     }
 }
 
@@ -1146,6 +1274,11 @@ body.tools-page [hidden] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .tk-shell,
+    .tk-sidebar {
+        transition: none;
+    }
+
     .tk-live,
     .tk-toast {
         animation: none;
