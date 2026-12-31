@@ -1058,6 +1058,14 @@
         return clampDiffZoom(raw);
     }
 
+    function readStoredNavCollapsed(raw) {
+        return raw === '1' || raw === 'true';
+    }
+
+    function nextNavCollapsed(collapsed) {
+        return !collapsed;
+    }
+
     function convertCase(text) {
         var raw = String(text == null ? '' : text).trim();
         if (!raw) throw fail('empty');
@@ -1152,6 +1160,8 @@
         clampDiffZoom: clampDiffZoom,
         stepDiffZoom: stepDiffZoom,
         readStoredDiffZoom: readStoredDiffZoom,
+        readStoredNavCollapsed: readStoredNavCollapsed,
+        nextNavCollapsed: nextNavCollapsed,
         escapeHtml: escapeHtml,
         convertCase: convertCase,
         convertLetterCase: convertLetterCase

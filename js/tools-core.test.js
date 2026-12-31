@@ -376,6 +376,15 @@ test('diff zoom stays between 70 and 200 and restores a stored value', () => {
     assert.equal(core.readStoredDiffZoom('999'), 200);
 });
 
+test('tool sidebar collapse state toggles and restores from storage', () => {
+    assert.equal(core.readStoredNavCollapsed(null), false);
+    assert.equal(core.readStoredNavCollapsed('0'), false);
+    assert.equal(core.readStoredNavCollapsed('1'), true);
+    assert.equal(core.readStoredNavCollapsed('true'), true);
+    assert.equal(core.nextNavCollapsed(false), true);
+    assert.equal(core.nextNavCollapsed(true), false);
+});
+
 test('vendored js-yaml loads and rejects broken documents', () => {
     const yaml = require('./vendor/js-yaml.min.js');
     const doc = yaml.load('name: Cyt\ntools:\n  - timestamp\n');

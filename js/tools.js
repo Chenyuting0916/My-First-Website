@@ -117,6 +117,8 @@
         'tools.searchLabel': '搜尋工具',
         'tools.searchPlaceholder': '搜尋工具',
         'tools.searchEmpty': '沒有符合的工具',
+        'tools.navCollapse': '收合工具列',
+        'tools.navExpand': '展開工具列',
         'tools.diff.prev': '上一個差異',
         'tools.diff.next': '下一個差異',
         'tools.diff.swap': '對調',
@@ -295,6 +297,64 @@
         var activeTab = document.getElementById('tab-' + id);
         scrollTabIntoView(activeTab);
         if (id === 'uuid' && byId('uuidOut') && !byId('uuidOut').textContent) renderUuids(1);
+        if (isMobileNav() && state.navOpen) setMobileNav(false, true);
+    }
+
+    function isMobileNav() {
+        return window.matchMedia('(max-width: 900px)').matches;
+    }
+
+    function labelToolTabs() {
+        document.querySelectorAll('.tk-tab').forEach(function (tab) {
+            var name = tab.querySelector('strong');
+            var text = name ? name.textContent : '';
+            tab.setAttribute('aria-label', text);
+            tab.setAttribute('title', text);
+        });
+    }
+
+    function syncNavToggle() {
+        var button = byId('toolNavToggle');
+        if (!button) return;
+        var expanded = isMobileNav() ? state.navOpen : !state.navCollapsed;
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        button.setAttribute('aria-label', t(expanded ? 'tools.navCollapse' : 'tools.navExpand'));
+    }
+
+    function setDesktopNav(collapsed) {
+        state.navCollapsed = !!collapsed;
+        document.body.classList.toggle('tools-nav-collapsed', state.navCollapsed && !isMobileNav());
+        try { localStorage.setItem('toolsNavCollapsed', state.navCollapsed ? '1' : '0'); } catch (err) {}
+        if (state.navCollapsed) {
+            document.querySelectorAll('.tk-tab').forEach(function (tab) { tab.hidden = false; });
+            var empty = byId('toolSearchEmpty');
+            if (empty) empty.hidden = true;
+        } else {
+            filterTools();
+        }
+        syncNavToggle();
+    }
+
+    function setMobileNav(open, restoreFocus) {
+        state.navOpen = !!open;
+        document.body.classList.toggle('tools-nav-open', state.navOpen);
+        var backdrop = byId('toolNavBackdrop');
+        var sidebar = byId('toolSidebar');
+        if (backdrop) backdrop.hidden = !state.navOpen;
+        if (sidebar) sidebar.setAttribute('aria-hidden', state.navOpen || !isMobileNav() ? 'false' : 'true');
+        syncNavToggle();
+        if (!restoreFocus) return;
+        if (state.navOpen) {
+            var search = byId('toolSearch');
+            if (search) search.focus();
+        } else if (byId('toolNavToggle')) {
+            byId('toolNavToggle').focus();
+        }
+    }
+
+    function toggleToolNav() {
+        if (isMobileNav()) setMobileNav(!state.navOpen, true);
+        else setDesktopNav(core.nextNavCollapsed(state.navCollapsed));
     }
 
     function renderNow() {
@@ -1652,6 +1712,29 @@
         applyDiffZoom(storedZoom);
         applyDiffWrap(false);
         filterTools();
+        labelToolTabs();
+        var storedNav = false;
+        try { storedNav = core.readStoredNavCollapsed(localStorage.getItem('toolsNavCollapsed')); } catch (err) { storedNav = false; }
+        state.navOpen = false;
+        setDesktopNav(storedNav);
+        if (isMobileNav()) {
+            document.body.classList.remove('tools-nav-collapsed');
+            setMobileNav(false, false);
+        }
+        byId('toolNavToggle').addEventListener('click', toggleToolNav);
+        byId('toolNavBackdrop').addEventListener('click', function () { setMobileNav(false, true); });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && state.navOpen) setMobileNav(false, true);
+        });
+        window.addEventListener('resize', function () {
+            if (isMobileNav()) {
+                document.body.classList.remove('tools-nav-collapsed');
+                setMobileNav(false, false);
+            } else {
+                setMobileNav(false, false);
+                setDesktopNav(state.navCollapsed);
+            }
+        });
         byId('diffPrev').addEventListener('click', function () { moveDiff(-1); });
         byId('diffNext').addEventListener('click', function () { moveDiff(1); });
         byId('diffSwap').addEventListener('click', function () {
@@ -1771,6 +1854,8 @@
         setDiffFileLabel('right', state.diffRightFile);
         renderDiff();
         filterTools();
+        labelToolTabs();
+        syncNavToggle();
         renderLetters();
         renderCase();
         var secretBtn = byId('jwtToggleSecret');

@@ -348,7 +348,9 @@
         },
         "searchLabel": "ツールを検索",
         "searchPlaceholder": "ツールを検索",
-        "searchEmpty": "一致するツールはありません"
+        "searchEmpty": "一致するツールはありません",
+        "navCollapse": "ツール一覧を閉じる",
+        "navExpand": "ツール一覧を開く"
     },
     "home": {
         "title": "Tim Chen — バックエンドエンジニア",

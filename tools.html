@@ -25,6 +25,9 @@
 <body class="tools-page">
     <a class="skip-link" href="#content" data-i18n="nav.skip">跳到內容</a>
     <header class="tk-appbar">
+        <button type="button" class="tk-nav-toggle" id="toolNavToggle" aria-controls="toolSidebar" aria-expanded="true" data-i18n-aria="tools.navCollapse" aria-label="收合工具列">
+            <span aria-hidden="true">☰</span>
+        </button>
         <h1><a class="tk-brand" href="#timestamp" data-i18n="tools.title">開發工具</a></h1>
         <select id="langSelect" aria-label="Language">
             <option value="zh" selected>中文</option>
@@ -35,7 +38,8 @@
 
     <main class="tk-wrap" id="content">
         <div class="tk-shell">
-            <div class="tk-sidebar">
+            <div class="tk-nav-backdrop" id="toolNavBackdrop" hidden></div>
+            <div class="tk-sidebar" id="toolSidebar">
             <div class="tk-tool-search">
                 <label class="sr-only" for="toolSearch" data-i18n="tools.searchLabel">搜尋工具</label>
                 <input id="toolSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="tools.searchPlaceholder" placeholder="搜尋工具" aria-controls="toolTabs">

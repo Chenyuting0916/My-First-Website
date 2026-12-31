@@ -348,7 +348,9 @@
         },
         "searchLabel": "Search tools",
         "searchPlaceholder": "Search tools",
-        "searchEmpty": "No matching tools"
+        "searchEmpty": "No matching tools",
+        "navCollapse": "Collapse tool list",
+        "navExpand": "Expand tool list"
     },
     "home": {
         "title": "Tim Chen — Backend Engineer",
