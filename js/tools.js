@@ -25,7 +25,10 @@
         diffLeftName: 'original',
         diffRightName: 'modified',
         diffLeftFile: null,
-        diffRightFile: null
+        diffRightFile: null,
+        diffZoom: 100,
+        diffWrap: false,
+        diffScrollSync: false
     };
     var DIFF_FILE_LIMIT = 1572864;
     var toastTimer = 0;
@@ -106,6 +109,14 @@
         'tools.diff.ignoreWs': '忽略空白',
         'tools.diff.ignoreCase': '忽略大小寫',
         'tools.diff.ignoreBlank': '忽略空白行',
+        'tools.diff.wrap': '長行換行',
+        'tools.diff.zoomOut': '縮小',
+        'tools.diff.zoomIn': '放大',
+        'tools.diff.zoomReset': '重設',
+        'tools.diff.zoomLabel': '文字大小',
+        'tools.searchLabel': '搜尋工具',
+        'tools.searchPlaceholder': '搜尋工具',
+        'tools.searchEmpty': '沒有符合的工具',
         'tools.diff.prev': '上一個差異',
         'tools.diff.next': '下一個差異',
         'tools.diff.swap': '對調',
@@ -1127,11 +1138,61 @@
             markDiffBlocks(result, state.diffBlocks);
             renderDiffMap(state.diffBlocks, viewRows.length);
             updateDiffNav();
+            syncDiffPaneScroll(result);
         } catch (err) {
             setBanner(byId('diffBanner'), 'err', errorText(err));
             renderDiffMap([], 0);
             updateDiffNav();
         }
+    }
+
+    function syncDiffPaneScroll(result) {
+        if (!result || result.dataset.scrollBound === '1') return;
+        result.dataset.scrollBound = '1';
+        result.addEventListener('scroll', function (event) {
+            var code = event.target;
+            if (!code || code.tagName !== 'CODE' || !code.parentElement || !code.parentElement.classList.contains('tk-diff-pane')) return;
+            var scroller = code.tagName === 'CODE' ? code : code.querySelector('code');
+            if (!scroller || state.diffScrollSync) return;
+            state.diffScrollSync = true;
+            var left = scroller.scrollLeft;
+            result.querySelectorAll('.tk-diff-pane code').forEach(function (other) {
+                if (other !== scroller) other.scrollLeft = left;
+            });
+            state.diffScrollSync = false;
+        }, true);
+    }
+
+    function applyDiffZoom(zoom) {
+        state.diffZoom = core.clampDiffZoom(zoom);
+        var result = byId('diffResult');
+        if (result) result.style.setProperty('--diff-zoom', String(state.diffZoom / 100));
+        var label = byId('diffZoomValue');
+        if (label) label.textContent = state.diffZoom + '%';
+        try { localStorage.setItem('diffZoom', String(state.diffZoom)); } catch (err) {}
+    }
+
+    function applyDiffWrap(on) {
+        state.diffWrap = !!on;
+        var result = byId('diffResult');
+        if (result) result.classList.toggle('is-wrap', state.diffWrap);
+        var box = byId('diffWrap');
+        if (box) box.checked = state.diffWrap;
+    }
+
+    function filterTools() {
+        var input = byId('toolSearch');
+        var query = input ? input.value : '';
+        var shown = 0;
+        document.querySelectorAll('.tk-tab').forEach(function (tab) {
+            var label = tab.querySelector('strong');
+            var hint = tab.querySelector('small');
+            var match = core.toolMatchesQuery(label ? label.textContent : '', hint ? hint.textContent : '', query);
+            tab.hidden = !match;
+            if (match) shown += 1;
+        });
+        var empty = byId('toolSearchEmpty');
+        if (empty) empty.hidden = shown !== 0;
     }
 
     function setDiffFileLabel(side, file) {
@@ -1570,6 +1631,27 @@
         byId('diffIgnoreWs').addEventListener('change', renderDiff);
         byId('diffIgnoreCase').addEventListener('change', renderDiff);
         byId('diffIgnoreBlank').addEventListener('change', renderDiff);
+        byId('diffWrap').addEventListener('change', function () { applyDiffWrap(byId('diffWrap').checked); });
+        byId('diffZoomOut').addEventListener('click', function () { applyDiffZoom(core.stepDiffZoom(state.diffZoom, -1)); });
+        byId('diffZoomIn').addEventListener('click', function () { applyDiffZoom(core.stepDiffZoom(state.diffZoom, 1)); });
+        byId('diffZoomReset').addEventListener('click', function () { applyDiffZoom(100); });
+        byId('diffResult').addEventListener('wheel', function (event) {
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            applyDiffZoom(core.stepDiffZoom(state.diffZoom, event.deltaY > 0 ? -1 : 1));
+        }, { passive: false });
+        byId('toolSearch').addEventListener('input', filterTools);
+        byId('toolSearch').addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                byId('toolSearch').value = '';
+                filterTools();
+            }
+        });
+        var storedZoom = 100;
+        try { storedZoom = core.readStoredDiffZoom(localStorage.getItem('diffZoom')); } catch (err) { storedZoom = 100; }
+        applyDiffZoom(storedZoom);
+        applyDiffWrap(false);
+        filterTools();
         byId('diffPrev').addEventListener('click', function () { moveDiff(-1); });
         byId('diffNext').addEventListener('click', function () { moveDiff(1); });
         byId('diffSwap').addEventListener('click', function () {
@@ -1688,6 +1770,7 @@
         setDiffFileLabel('left', state.diffLeftFile);
         setDiffFileLabel('right', state.diffRightFile);
         renderDiff();
+        filterTools();
         renderLetters();
         renderCase();
         var secretBtn = byId('jwtToggleSecret');

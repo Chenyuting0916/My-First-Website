@@ -1031,6 +1031,33 @@
         }).join('');
     }
 
+    function toolMatchesQuery(label, hint, query) {
+        var needle = String(query == null ? '' : query).trim().toLowerCase();
+        if (!needle) return true;
+        var hay = (String(label == null ? '' : label) + ' ' + String(hint == null ? '' : hint)).toLowerCase();
+        return hay.indexOf(needle) !== -1;
+    }
+
+    function clampDiffZoom(value) {
+        var zoom = Number(value);
+        if (!isFinite(zoom)) return 100;
+        zoom = Math.round(zoom);
+        if (zoom < 70) return 70;
+        if (zoom > 200) return 200;
+        return zoom;
+    }
+
+    function stepDiffZoom(current, direction) {
+        var zoom = clampDiffZoom(current);
+        var step = direction < 0 ? -10 : 10;
+        return clampDiffZoom(zoom + step);
+    }
+
+    function readStoredDiffZoom(raw) {
+        if (raw == null || raw === '') return 100;
+        return clampDiffZoom(raw);
+    }
+
     function convertCase(text) {
         var raw = String(text == null ? '' : text).trim();
         if (!raw) throw fail('empty');
@@ -1121,6 +1148,10 @@
         unifiedViewRows: unifiedViewRows,
         renderUnifiedHtml: renderUnifiedHtml,
         renderSideBySideHtml: renderSideBySideHtml,
+        toolMatchesQuery: toolMatchesQuery,
+        clampDiffZoom: clampDiffZoom,
+        stepDiffZoom: stepDiffZoom,
+        readStoredDiffZoom: readStoredDiffZoom,
         escapeHtml: escapeHtml,
         convertCase: convertCase,
         convertLetterCase: convertLetterCase

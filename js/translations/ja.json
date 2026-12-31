@@ -320,7 +320,12 @@
             "dropLeft": "元のファイルを置くか、ここを押して選ぶ",
             "dropRight": "変更後のファイルを置くか、ここを押して選ぶ",
             "dropHint": "このブラウザだけで読み、アップロードしません",
-            "fileMeta": "{name} · {size}"
+            "fileMeta": "{name} · {size}",
+            "wrap": "長い行を折り返す",
+            "zoomOut": "縮小",
+            "zoomIn": "拡大",
+            "zoomReset": "リセット",
+            "zoomLabel": "文字の大きさ"
         },
         "letters": {
             "input": "英文",
@@ -340,7 +345,10 @@
             "snake": "スネーク",
             "kebab": "ケバブ",
             "constant": "定数"
-        }
+        },
+        "searchLabel": "ツールを検索",
+        "searchPlaceholder": "ツールを検索",
+        "searchEmpty": "一致するツールはありません"
     },
     "home": {
         "title": "Tim Chen — バックエンドエンジニア",

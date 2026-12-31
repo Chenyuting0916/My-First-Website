@@ -182,6 +182,12 @@ test('lowercase portfolio url redirects to Portfolio.html', () => {
 
 test('tools page has a main heading and names the unlabeled controls', () => {
     const html = read('tools.html');
+    assert.match(html, /id="toolSearch"/);
+    assert.match(html, /data-i18n-placeholder="tools.searchPlaceholder"/);
+    assert.match(html, /id="diffZoomOut"/);
+    assert.match(html, /id="diffZoomIn"/);
+    assert.match(html, /id="diffZoomReset"/);
+    assert.match(html, /id="diffWrap"/);
     assert.match(html, /<main\b[^>]*\bid="content"/);
     assert.match(html, /<h1\b[\s\S]*?<\/h1>/);
     const controls = {

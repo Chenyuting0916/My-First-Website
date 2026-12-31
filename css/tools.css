@@ -123,16 +123,48 @@ body.tools-page [hidden] {
     min-width: 0;
 }
 
+.tk-sidebar {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+}
+
+.tk-tool-search input {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+}
+
+.tk-tool-empty {
+    margin: 0;
+    padding: 8px 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tk-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .tk-tabs {
     display: flex;
     flex-direction: column;
     gap: 2px;
     scrollbar-width: thin;
     scrollbar-color: var(--scroll) transparent;
-    position: sticky;
-    top: 76px;
-    max-height: calc(100vh - 96px);
-    max-height: calc(100dvh - 96px);
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 8px;
@@ -579,17 +611,18 @@ body.tools-page [hidden] {
     border-radius: 12px;
     background: #fbf8f2;
     font-family: "SFMono-Regular", "Cascadia Mono", "Sarasa Mono TC", Menlo, Consolas, monospace;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--diff-zoom, 1));
     line-height: 1.55;
     font-variant-ligatures: none;
 }
 
 .tk-diff-line {
     display: grid;
-    grid-template-columns: 3.2rem 3.2rem 1.4rem minmax(0, 1fr);
+    grid-template-columns: 3.2em 3.2em 1.4em minmax(0, 1fr);
     gap: 8px;
     padding: 1px 10px;
     white-space: pre;
+    min-width: 0;
 }
 
 .tk-diff-line span,
@@ -611,6 +644,9 @@ body.tools-page [hidden] {
 
 .tk-diff-line code,
 .tk-diff-pane code {
+    display: block;
+    min-width: 0;
+    overflow-x: auto;
     font-family: inherit;
     white-space: pre;
 }
@@ -656,12 +692,22 @@ body.tools-page [hidden] {
 
 .tk-diff-pane {
     display: grid;
-    grid-template-columns: 3.2rem minmax(0, 1fr);
+    grid-template-columns: 3.2em minmax(0, 1fr);
     gap: 8px;
     padding: 1px 10px;
     white-space: pre;
     min-width: 0;
+    overflow: hidden;
     border-right: 1px solid rgba(28, 25, 21, 0.06);
+}
+
+.tk-diff.is-wrap .tk-diff-line,
+.tk-diff.is-wrap .tk-diff-pane,
+.tk-diff.is-wrap .tk-diff-line code,
+.tk-diff.is-wrap .tk-diff-pane code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
 }
 
 .tk-diff-pane.is-empty {
@@ -1053,9 +1099,16 @@ body.tools-page [hidden] {
         max-width: 100%;
     }
 
-    .tk-tabs {
+    .tk-sidebar {
         position: sticky;
         top: 64px;
+        z-index: 20;
+        max-height: none;
+    }
+
+    .tk-tabs {
+        position: static;
+        top: auto;
         z-index: 20;
         flex-direction: row;
         width: 100%;
@@ -1107,12 +1160,9 @@ body.tools-page [hidden] {
         grid-template-columns: minmax(0, 1fr) 12px;
     }
 
-    .tk-diff-line,
-    .tk-diff-pane,
-    .tk-diff-line code,
-    .tk-diff-pane code {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
+    .tk-diff:not(.is-wrap) .tk-diff-pane,
+    .tk-diff:not(.is-wrap) .tk-diff-line {
+        overflow: hidden;
     }
 }
 

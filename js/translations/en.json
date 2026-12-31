@@ -320,7 +320,12 @@
             "dropLeft": "Drop the original file, or click to choose",
             "dropRight": "Drop the changed file, or click to choose",
             "dropHint": "Read in this browser only. Nothing is uploaded.",
-            "fileMeta": "{name} · {size}"
+            "fileMeta": "{name} · {size}",
+            "wrap": "Wrap long lines",
+            "zoomOut": "Zoom out",
+            "zoomIn": "Zoom in",
+            "zoomReset": "Reset",
+            "zoomLabel": "Text size"
         },
         "letters": {
             "input": "English",
@@ -340,7 +345,10 @@
             "snake": "snake_case",
             "kebab": "kebab-case",
             "constant": "CONSTANT"
-        }
+        },
+        "searchLabel": "Search tools",
+        "searchPlaceholder": "Search tools",
+        "searchEmpty": "No matching tools"
     },
     "home": {
         "title": "Tim Chen — Backend Engineer",

@@ -356,6 +356,26 @@ test('letter case keeps words, apostrophes, and sentence breaks', () => {
     assert.throws(() => core.convertLetterCase('   '), (err) => err.code === 'empty');
 });
 
+test('tool search matches names and hints without regard to case', () => {
+    assert.equal(core.toolMatchesQuery('文字比較', '左右對照設定檔與文字', '文字'), true);
+    assert.equal(core.toolMatchesQuery('Diff', 'Side by side', 'diff'), true);
+    assert.equal(core.toolMatchesQuery('JSON', 'Format', 'yaml'), false);
+    assert.equal(core.toolMatchesQuery('文字比較', '左右對照', '   '), true);
+    assert.equal(core.toolMatchesQuery('文字比較', '設定檔', '設定'), true);
+});
+
+test('diff zoom stays between 70 and 200 and restores a stored value', () => {
+    assert.equal(core.clampDiffZoom(40), 70);
+    assert.equal(core.clampDiffZoom(240), 200);
+    assert.equal(core.clampDiffZoom('nope'), 100);
+    assert.equal(core.stepDiffZoom(100, 1), 110);
+    assert.equal(core.stepDiffZoom(70, -1), 70);
+    assert.equal(core.stepDiffZoom(200, 1), 200);
+    assert.equal(core.readStoredDiffZoom(null), 100);
+    assert.equal(core.readStoredDiffZoom('130'), 130);
+    assert.equal(core.readStoredDiffZoom('999'), 200);
+});
+
 test('vendored js-yaml loads and rejects broken documents', () => {
     const yaml = require('./vendor/js-yaml.min.js');
     const doc = yaml.load('name: Cyt\ntools:\n  - timestamp\n');
